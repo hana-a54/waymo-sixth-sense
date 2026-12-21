@@ -1,198 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sixth Sense</title>
+<meta name="description" content="Sixth Sense: anticipatory routing, corridor scoring and live fleet coordination for autonomous ride-hail in Austin. A portfolio project by Hana Aly.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=JetBrains+Mono:wght@400;500;600&display=swap">
 
 <style>
 /* ============================================================
-   SIXTH SENSE — Austin AV Fleet Operations
-   Palette: pine (chrome accent) + signal amber (alert spot)
-   Data encoding uses the validated viz slots, kept separate
-   from chrome accent by design.
+   SIXTH SENSE: Austin AV fleet operations
+   Navy + off-white chrome, teal accent.
+   Data colors (--series-*, --seq-*, --st-*) are kept separate
+   from the chrome accent so charts stay readable.
    ============================================================ */
 
 :root {
   color-scheme: light;
 
-  /* --- chrome --- */
-  --ground:        #f8f7f2;
-  --surface:       #fdfdfa;
-  --surface-sunk:  #f1f0e9;
-  --ink:           #101614;
-  --ink-2:         #4d5a54;
-  --ink-3:         #7d8a84;
-  --hair:          #dcdbd1;
-  --hair-strong:   #bfbfb2;
-  --accent:        #14523f;
-  --accent-soft:   #e4efe8;
-  --alert:         #b8690c;
-  --alert-soft:    #faeedd;
+  /* chrome */
+  --ground:        #f5f3ee;
+  --surface:       #fcfbf8;
+  --surface-sunk:  #ece9e2;
+  --ink:           #0b1b33;
+  --ink-2:         #3e4c63;
+  --ink-3:         #5f6b80;
+  --hair:          #dcd7cc;
+  --hair-strong:   #bcb5a7;
+  --accent:        #0a7c8a;
+  --accent-soft:   #e0eff0;
+  --alert:         #b05d0a;
+  --alert-soft:    #f8ecdb;
 
-  /* --- data encoding (validated slots) --- */
-  --series-1: #2a78d6;
-  --series-2: #eb6834;
-  --series-3: #1baf7a;
+  /* fixed navy band (same in both themes) */
+  --navy:          #0b1b33;
+  --navy-2:        #132a4c;
+  --navy-line:     #23395c;
+  --on-navy:       #eef2f7;
+  --on-navy-2:     #a9b7cb;
+  --electric:      #4fd1dc;
 
-  --seq-100: #cde2fb;
-  --seq-200: #9ec5f4;
-  --seq-300: #6da7ec;
-  --seq-400: #3987e5;
-  --seq-500: #256abf;
-  --seq-600: #184f95;
-  --seq-700: #0d366b;
+  /* data encoding */
+  --series-1: #2f6fdb;
+  --series-2: #e2703a;
+  --series-3: #1e9e62;
 
-  --st-good:     #0ca30c;
-  --st-warning:  #fab219;
+  --seq-100: #d5ecee;
+  --seq-200: #a6d6db;
+  --seq-300: #6fbbc4;
+  --seq-400: #3a9caa;
+  --seq-500: #1d7c8e;
+  --seq-600: #135c70;
+  --seq-700: #0b3d51;
+
+  --st-good:     #1b9a3e;
+  --st-warning:  #e9a514;
   --st-serious:  #ec835a;
-  --st-critical: #d03b3b;
+  --st-critical: #cf3a3a;
 
-  --grid:     #e1e0d9;
-  --baseline: #c3c2b7;
+  --grid:     #e3dfd6;
+  --baseline: #c4bdb0;
 
-  /* --- type --- */
-  --f-ui:   "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --f-prose:"Source Serif 4", Georgia, "Times New Roman", serif;
-  --f-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  /* type */
+  --f-ui:    "Manrope", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --f-prose: "Newsreader", Georgia, "Times New Roman", serif;
+  --f-mono:  "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
 
-  --r: 3px;
+  --r: 10px;
+  --r-sm: 6px;
+  --shadow: 0 1px 2px rgba(11, 27, 51, .05), 0 6px 20px rgba(11, 27, 51, .06);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --ground:       #0d1211;
-    --surface:      #151c1a;
-    --surface-sunk: #101715;
-    --ink:          #f2f3ef;
-    --ink-2:        #adbab3;
-    --ink-3:        #7d8a84;
-    --hair:         #28322e;
-    --hair-strong:  #3b4742;
-    --accent:       #5fbf95;
-    --accent-soft:  #163026;
-    --alert:        #e0a03c;
-    --alert-soft:   #30250f;
+    --ground:       #08121f;
+    --surface:      #0e1b2e;
+    --surface-sunk: #0b1626;
+    --ink:          #edf1f6;
+    --ink-2:        #aab7c9;
+    --ink-3:        #8392a7;
+    --hair:         #1e2e45;
+    --hair-strong:  #2f4260;
+    --accent:       #4fc9d3;
+    --accent-soft:  #0f2e3a;
+    --alert:        #e3a04a;
+    --alert-soft:   #2e220f;
 
-    --series-1: #3987e5;
-    --series-2: #d95926;
-    --series-3: #199e70;
+    --series-1: #5b93ec;
+    --series-2: #e8834e;
+    --series-3: #2dbb7a;
 
-    --seq-100: #0d366b;
-    --seq-200: #104281;
-    --seq-300: #184f95;
-    --seq-400: #256abf;
-    --seq-500: #2a78d6;
-    --seq-600: #3987e5;
-    --seq-700: #5598e7;
+    --seq-100: #0b3d51;
+    --seq-200: #135c70;
+    --seq-300: #1d7c8e;
+    --seq-400: #3a9caa;
+    --seq-500: #6fbbc4;
+    --seq-600: #a6d6db;
+    --seq-700: #d5ecee;
 
-    --grid:     #2c2c2a;
-    --baseline: #383835;
+    --grid:     #1b2a40;
+    --baseline: #2a3b55;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .3);
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --ground:       #0d1211;
-  --surface:      #151c1a;
-  --surface-sunk: #101715;
-  --ink:          #f2f3ef;
-  --ink-2:        #adbab3;
-  --ink-3:        #7d8a84;
-  --hair:         #28322e;
-  --hair-strong:  #3b4742;
-  --accent:       #5fbf95;
-  --accent-soft:  #163026;
-  --alert:        #e0a03c;
-  --alert-soft:   #30250f;
+  --ground:       #08121f;
+  --surface:      #0e1b2e;
+  --surface-sunk: #0b1626;
+  --ink:          #edf1f6;
+  --ink-2:        #aab7c9;
+  --ink-3:        #8392a7;
+  --hair:         #1e2e45;
+  --hair-strong:  #2f4260;
+  --accent:       #4fc9d3;
+  --accent-soft:  #0f2e3a;
+  --alert:        #e3a04a;
+  --alert-soft:   #2e220f;
 
-  --series-1: #3987e5;
-  --series-2: #d95926;
-  --series-3: #199e70;
+  --series-1: #5b93ec;
+  --series-2: #e8834e;
+  --series-3: #2dbb7a;
 
-  --seq-100: #0d366b;
-  --seq-200: #104281;
-  --seq-300: #184f95;
-  --seq-400: #256abf;
-  --seq-500: #2a78d6;
-  --seq-600: #3987e5;
-  --seq-700: #5598e7;
+  --seq-100: #0b3d51;
+  --seq-200: #135c70;
+  --seq-300: #1d7c8e;
+  --seq-400: #3a9caa;
+  --seq-500: #6fbbc4;
+  --seq-600: #a6d6db;
+  --seq-700: #d5ecee;
 
-  --grid:     #2c2c2a;
-  --baseline: #383835;
+  --grid:     #1b2a40;
+  --baseline: #2a3b55;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .3);
 }
 
 * { box-sizing: border-box; }
+html { scroll-padding-top: 72px; }
 
 body {
+  margin: 0;
   background: var(--ground);
   color: var(--ink);
   font-family: var(--f-ui);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: 15.5px;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
 }
 
+a { color: var(--accent); }
+code { font-family: var(--f-mono); font-size: .88em; background: var(--surface-sunk); padding: 1px 5px; border-radius: 4px; }
+
 .wrap {
-  max-width: 1180px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding-inline: 20px;
-  padding-block: 0 72px;
+  padding-inline: 24px;
 }
+main.wrap { padding-block: 44px 80px; }
 
-/* ---------- title block (plan-sheet convention) ---------- */
+/* ---------- hero ---------- */
 
-.titleblock {
-  border-bottom: 2px solid var(--ink);
-  padding-block: 26px 0;
+.hero {
+  background:
+    radial-gradient(900px 420px at 88% -10%, rgba(79, 209, 220, .16), transparent 60%),
+    linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+  color: var(--on-navy);
+  padding-block: 56px 48px;
 }
-.tb-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 18px 28px;
-}
-.tb-name {
-  font-size: clamp(34px, 6.4vw, 58px);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 0.92;
-  margin: 0;
-  text-wrap: balance;
-}
-.tb-name em {
-  font-style: normal;
-  color: var(--accent);
-}
-.tb-sub {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-  margin: 10px 0 0;
-}
-.tb-meta {
+.hero-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, auto));
-  gap: 2px 26px;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: end;
+}
+@media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+.hero-kicker {
+  font-family: var(--f-mono);
+  font-size: 11.5px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--electric);
+  margin: 0 0 18px;
+}
+.hero h1 {
+  font-family: var(--f-prose);
+  font-weight: 500;
+  font-size: clamp(46px, 7.4vw, 84px);
+  line-height: .95;
+  letter-spacing: -.02em;
+  margin: 0;
+}
+.hero h1 em { font-style: italic; color: var(--electric); }
+.hero-sub {
+  font-size: 17px;
+  font-weight: 500;
+  color: var(--on-navy-2);
+  margin: 16px 0 0;
+  max-width: 46ch;
+}
+.hero-intro {
+  font-family: var(--f-prose);
+  font-size: 19px;
+  line-height: 1.6;
+  color: var(--on-navy);
+  max-width: 60ch;
+  margin: 30px 0 0;
+}
+.hero-intro p { margin: 0 0 14px; }
+.hero-by {
+  font-size: 13px;
+  color: var(--on-navy-2);
+  margin-top: 6px;
+}
+.hero-by b { color: var(--on-navy); font-weight: 600; }
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--f-ui);
+  font-size: 14.5px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 13px 20px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform .15s, background .15s, border-color .15s;
+}
+.cta:hover { transform: translateY(-1px); }
+.cta.primary { background: var(--electric); color: var(--navy); }
+.cta.primary:hover { background: #7fe0e7; }
+.cta.secondary { background: transparent; color: var(--on-navy); border-color: var(--navy-line); }
+.cta.secondary:hover { border-color: var(--on-navy-2); }
+.cta .pulse {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--navy);
+  animation: sixpulse 1.8s ease-in-out infinite;
+}
+
+.glance {
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid var(--navy-line);
+  border-radius: var(--r);
+  padding: 22px 22px 8px;
+}
+.glance-t {
   font-family: var(--f-mono);
   font-size: 10.5px;
-  line-height: 1.7;
-  color: var(--ink-3);
-  padding-bottom: 6px;
-}
-.tb-meta b {
-  display: block;
-  color: var(--ink);
-  font-weight: 500;
-  letter-spacing: 0.02em;
-}
-.tb-meta span {
-  letter-spacing: 0.1em;
+  letter-spacing: .14em;
   text-transform: uppercase;
-  font-size: 9.5px;
+  color: var(--on-navy-2);
+  margin: 0 0 6px;
 }
+.glance dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+.glance dl div { padding: 12px 0; border-top: 1px solid var(--navy-line); }
+.glance dt {
+  font-family: var(--f-mono);
+  font-size: 10px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--on-navy-2);
+}
+.glance dd { margin: 3px 0 0; font-weight: 600; font-size: 14.5px; color: var(--on-navy); }
 
 /* ---------- tab rail ---------- */
 
@@ -200,56 +276,112 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: var(--ground);
+  background: color-mix(in srgb, var(--ground) 88%, transparent);
+  backdrop-filter: saturate(1.4) blur(10px);
+  -webkit-backdrop-filter: saturate(1.4) blur(10px);
   border-bottom: 1px solid var(--hair);
-  margin-bottom: 34px;
 }
 .rail-inner {
-  max-width: 1180px;
+  max-width: 1160px;
   margin: 0 auto;
-  padding-inline: 20px;
+  padding: 10px 24px;
   display: flex;
-  gap: 0;
+  align-items: center;
+  gap: 2px;
   overflow-x: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
+}
+.rail-inner::-webkit-scrollbar { display: none; }
+.tab-group {
+  font-family: var(--f-mono);
+  font-size: 9px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  padding: 0 4px 0 10px;
+  margin-left: 4px;
+  border-left: 1px solid var(--hair);
+  white-space: nowrap;
 }
 .tab {
   appearance: none;
   background: none;
-  border: 0;
-  border-bottom: 2px solid transparent;
-  margin-bottom: -1px;
-  padding: 13px 15px 11px;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-3);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 7px 11px;
+  font-family: var(--f-ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
   cursor: pointer;
   white-space: nowrap;
-  transition: color .15s, border-color .15s;
+  transition: color .15s, background .15s, border-color .15s;
 }
-.tab:hover { color: var(--ink); }
+.tab:hover { color: var(--ink); background: var(--surface-sunk); }
 .tab[aria-selected="true"] {
   color: var(--ink);
-  border-bottom-color: var(--accent);
+  background: var(--surface);
+  border-color: var(--hair-strong);
+  box-shadow: var(--shadow);
 }
 .tab-n {
-  color: var(--hair-strong);
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: var(--ink-3);
   margin-right: 7px;
 }
 .tab[aria-selected="true"] .tab-n { color: var(--accent); }
 
+.tab.tab-live {
+  margin-left: 8px;
+  background: var(--navy);
+  color: var(--on-navy);
+  border-color: color-mix(in srgb, var(--electric) 55%, var(--navy));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.tab.tab-live .tab-n { color: var(--electric); margin-right: 0; }
+.tab.tab-live:hover { background: var(--navy-2); color: #fff; }
+.tab.tab-live[aria-selected="true"] { background: var(--navy); box-shadow: 0 0 0 3px color-mix(in srgb, var(--electric) 45%, transparent); }
+.tab-live .dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--electric);
+  animation: sixpulse 1.8s ease-in-out infinite;
+}
+
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
-  border-radius: 2px;
+  border-radius: 4px;
+}
+
+/* ---------- pane header ---------- */
+
+.pane[hidden] { display: none !important; }
+
+.pane-head { margin-bottom: 26px; }
+.kicker {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 10px;
+}
+.pane-head h2 {
+  font-family: var(--f-prose);
+  font-weight: 500;
+  font-size: clamp(30px, 4vw, 42px);
+  line-height: 1.08;
+  letter-spacing: -.015em;
+  margin: 0;
+  max-width: 24ch;
+  text-wrap: balance;
 }
 
 /* ---------- generic section furniture ---------- */
-
-.pane[hidden] { display: none !important; }
 
 .sec-head {
   display: flex;
@@ -257,116 +389,116 @@ body {
   justify-content: space-between;
   gap: 14px;
   flex-wrap: wrap;
-  border-bottom: 1px solid var(--hair);
-  padding-bottom: 8px;
+  padding-bottom: 10px;
   margin-bottom: 20px;
+  border-bottom: 1px solid var(--hair);
 }
 .sec-head h2 {
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: -0.015em;
+  font-family: var(--f-prose);
+  font-size: 25px;
+  font-weight: 500;
+  letter-spacing: -.01em;
   margin: 0;
 }
 .sec-head .code {
   font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 
 .lede {
   font-family: var(--f-prose);
-  font-size: 18px;
-  line-height: 1.62;
-  max-width: 64ch;
+  font-size: 20px;
+  line-height: 1.6;
+  max-width: 66ch;
   color: var(--ink);
-  margin: 0 0 22px;
+  margin: 0 0 30px;
 }
 .prose {
   font-family: var(--f-prose);
-  font-size: 16px;
-  line-height: 1.68;
+  font-size: 17px;
+  line-height: 1.66;
   max-width: 66ch;
   color: var(--ink-2);
 }
 .prose p { margin: 0 0 14px; }
 .prose strong { color: var(--ink); font-weight: 600; }
 
-.block { margin-bottom: 46px; }
+.block { margin-bottom: 56px; }
 
 /* ---------- stat row ---------- */
 
 .stats {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-  gap: 0;
-  border-top: 1px solid var(--hair);
-  border-bottom: 1px solid var(--hair);
-  margin-bottom: 30px;
+  gap: 14px;
+  margin-bottom: 34px;
 }
 .stat {
-  padding: 20px 22px 20px 0;
-  border-right: 1px solid var(--hair);
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
 }
-.stat:last-child { border-right: 0; }
 .stat-v {
-  font-size: 33px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: -.03em;
   line-height: 1.05;
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 .stat-v small {
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0;
-  color: var(--ink-2);
-  margin-left: 2px;
+  color: var(--ink-3);
+  margin-left: 3px;
 }
 .stat-l {
   font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
+  font-size: 10.5px;
+  letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--ink-3);
-  margin-top: 9px;
+  color: var(--ink);
+  margin-top: 10px;
 }
 .stat-d {
   font-size: 13px;
   color: var(--ink-2);
-  margin-top: 6px;
-  line-height: 1.45;
+  margin-top: 5px;
+  line-height: 1.5;
 }
 
 /* ---------- callout ---------- */
 
 .callout {
-  border-left: 3px solid var(--alert);
+  border: 1px solid color-mix(in srgb, var(--alert) 35%, transparent);
   background: var(--alert-soft);
-  padding: 18px 20px;
+  padding: 20px 22px;
   margin-block: 26px;
-  border-radius: 0 var(--r) var(--r) 0;
+  border-radius: var(--r);
 }
 .callout.pine {
-  border-left-color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
   background: var(--accent-soft);
 }
 .callout h4 {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 15px;
+  font-weight: 700;
   margin: 0 0 9px;
   color: var(--ink);
 }
 .callout p {
   margin: 0 0 10px;
   font-family: var(--f-prose);
-  font-size: 15.5px;
+  font-size: 16.5px;
   line-height: 1.6;
   color: var(--ink-2);
-  max-width: 68ch;
+  max-width: 72ch;
 }
 .callout p:last-child { margin-bottom: 0; }
 .callout strong { color: var(--ink); font-weight: 600; }
@@ -377,45 +509,42 @@ body {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 10px 16px;
-  padding: 12px 0 16px;
-  margin-bottom: 4px;
+  gap: 10px 14px;
+  padding: 10px 0 16px;
 }
 .ctl-label {
   font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
 .segbar {
   display: inline-flex;
   flex-wrap: wrap;
-  border: 1px solid var(--hair-strong);
-  border-radius: var(--r);
-  overflow: hidden;
-  background: var(--surface);
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--hair);
+  border-radius: 999px;
+  background: var(--surface-sunk);
 }
 .seg {
   appearance: none;
   border: 0;
-  border-right: 1px solid var(--hair);
+  border-radius: 999px;
   background: none;
   color: var(--ink-2);
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  padding: 8px 12px;
+  font-family: var(--f-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 13px;
   cursor: pointer;
   transition: background .13s, color .13s;
 }
-.seg:last-child { border-right: 0; }
-.seg:hover { background: var(--surface-sunk); color: var(--ink); }
+.seg:hover { color: var(--ink); background: var(--surface); }
 .seg[aria-pressed="true"] {
-  background: var(--accent);
-  color: var(--surface);
-  font-weight: 600;
+  background: var(--ink);
+  color: var(--ground);
 }
 
 /* ---------- panel ---------- */
@@ -424,12 +553,13 @@ body {
   background: var(--surface);
   border: 1px solid var(--hair);
   border-radius: var(--r);
-  padding: 20px;
+  padding: 22px;
+  box-shadow: var(--shadow);
 }
 .panel-t {
   font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.12em;
+  font-size: 10.5px;
+  letter-spacing: .12em;
   text-transform: uppercase;
   color: var(--ink-3);
   margin: 0 0 14px;
@@ -438,10 +568,75 @@ body {
 .split {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 22px;
+  gap: 24px;
   align-items: start;
 }
-@media (max-width: 860px) { .split { grid-template-columns: 1fr; } }
+@media (max-width: 860px) { .split { grid-template-columns: 1fr !important; } }
+
+/* ---------- overview: reading path + simulation teaser ---------- */
+
+.path {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 56px;
+}
+@media (max-width: 860px) { .path { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .path { grid-template-columns: 1fr; } }
+.path-step {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  padding: 18px 18px 16px;
+  box-shadow: var(--shadow);
+  transition: border-color .15s, transform .15s;
+}
+.path-step:hover { border-color: var(--accent); transform: translateY(-2px); }
+.path-n { font-family: var(--f-mono); font-size: 11px; color: var(--accent); letter-spacing: .1em; }
+.path-t { font-weight: 700; font-size: 16px; margin-top: 6px; color: var(--ink); }
+.path-d { font-size: 13.5px; color: var(--ink-2); margin-top: 5px; line-height: 1.5; }
+.path-step.feature { background: var(--navy); border-color: color-mix(in srgb, var(--electric) 55%, var(--navy)); color: var(--on-navy); }
+.path-step.feature .path-n { color: var(--electric); }
+.path-step.feature .path-t { color: var(--on-navy); }
+.path-step.feature .path-d { color: var(--on-navy-2); }
+
+/* ---------- live simulation stage ---------- */
+
+.stage {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-top: 4px solid var(--accent);
+  border-radius: var(--r);
+  padding: 20px 22px 22px;
+  box-shadow: var(--shadow);
+  margin-bottom: 34px;
+}
+.stage .controls { padding-top: 0; }
+.stage .split { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+.stage .mapwrap { border: 0; padding: 0; background: none; }
+.stage .ticker { max-height: 470px; }
+
+.tested {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.tested-badge {
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--st-good);
+  border: 1px solid var(--st-good);
+  border-radius: 999px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
 
 /* ---------- map ---------- */
 
@@ -463,69 +658,55 @@ body {
   gap: 8px 20px;
   align-items: center;
   font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.08em;
+  font-size: 10.5px;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ink-2);
   margin-top: 14px;
 }
 .legend-item { display: inline-flex; align-items: center; gap: 7px; }
-.swatch { width: 13px; height: 13px; border-radius: 2px; flex: none; }
+.swatch { width: 13px; height: 13px; border-radius: 3px; flex: none; }
 .ramp { display: inline-flex; gap: 2px; }
-.ramp i { width: 19px; height: 11px; display: block; border-radius: 1px; }
+.ramp i { width: 19px; height: 11px; display: block; border-radius: 2px; }
 
 /* ---------- zone readout ---------- */
 
 .readout dt {
   font-family: var(--f-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.11em;
+  font-size: 10px;
+  letter-spacing: .11em;
   text-transform: uppercase;
   color: var(--ink-3);
-  margin-top: 13px;
+  margin-top: 14px;
 }
-.readout dd {
-  margin: 3px 0 0;
-  font-size: 14px;
-  color: var(--ink);
-}
+.readout dd { margin: 4px 0 0; font-size: 14px; color: var(--ink); }
 .gen-bar {
   display: grid;
   grid-template-columns: 74px 1fr 34px;
   align-items: center;
   gap: 9px;
-  margin-top: 5px;
+  margin-top: 6px;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--ink-2);
 }
-.gen-track {
-  height: 7px;
-  background: var(--surface-sunk);
-  border-radius: 1px;
-  overflow: hidden;
-}
-.gen-fill { height: 100%; background: var(--series-1); border-radius: 1px; }
-.gen-bar b {
-  font-weight: 500;
-  color: var(--ink);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
+.gen-track { height: 7px; background: var(--surface-sunk); border-radius: 4px; overflow: hidden; }
+.gen-fill { height: 100%; background: var(--accent); border-radius: 4px; }
+.gen-bar b { font-weight: 600; color: var(--ink); text-align: right; font-variant-numeric: tabular-nums; }
 
 /* ---------- heatmap ---------- */
 
 .heat {
   width: 100%;
   border-collapse: separate;
-  border-spacing: 2px;
+  border-spacing: 3px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 11.5px;
 }
 .heat th {
   font-weight: 500;
-  font-size: 9.5px;
-  letter-spacing: 0.09em;
+  font-size: 10px;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--ink-3);
   padding: 4px 6px;
@@ -535,225 +716,183 @@ body {
 .heat th.rowh {
   text-align: left;
   color: var(--ink);
-  font-size: 10.5px;
-  letter-spacing: 0.04em;
+  font-family: var(--f-ui);
+  font-weight: 600;
+  font-size: 12.5px;
+  letter-spacing: 0;
   text-transform: none;
-  padding-right: 10px;
-  white-space: nowrap;
+  padding-right: 12px;
 }
 .heat td {
   text-align: center;
-  padding: 7px 4px;
-  border-radius: 2px;
+  padding: 8px 4px;
+  border-radius: 4px;
   font-variant-numeric: tabular-nums;
-  font-weight: 500;
+  font-weight: 600;
 }
 .tblscroll { overflow-x: auto; }
 
 /* ---------- data table ---------- */
 
-.dt {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 13px;
-}
+.dt { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 .dt th {
   font-family: var(--f-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.1em;
+  font-size: 10px;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-3);
   font-weight: 500;
   text-align: left;
-  padding: 0 12px 8px 0;
+  padding: 0 12px 10px 0;
   border-bottom: 1px solid var(--hair-strong);
   white-space: nowrap;
   vertical-align: bottom;
 }
 .dt th.num, .dt td.num { text-align: right; font-variant-numeric: tabular-nums; }
 .dt td {
-  padding: 11px 12px 11px 0;
+  padding: 12px 12px 12px 0;
   border-bottom: 1px solid var(--hair);
   vertical-align: top;
   color: var(--ink-2);
 }
 .dt tr:hover td { background: var(--surface-sunk); }
-.dt .nm { color: var(--ink); font-weight: 500; }
+.dt .nm { color: var(--ink); font-weight: 600; }
 .dt .sub {
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 10.5px;
   color: var(--ink-3);
-  letter-spacing: 0.04em;
   display: block;
   margin-top: 2px;
 }
-.dt .note { font-size: 12.5px; line-height: 1.45; min-width: 210px; }
+.dt .note { font-size: 13px; line-height: 1.5; min-width: 210px; }
 
 .pill {
   display: inline-block;
   font-family: var(--f-mono);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.09em;
+  letter-spacing: .08em;
   text-transform: uppercase;
-  padding: 3px 7px;
-  border-radius: 2px;
+  padding: 3px 9px;
+  border-radius: 999px;
   white-space: nowrap;
   border: 1px solid;
 }
-.pill.prefer      { color: var(--st-good);     border-color: var(--st-good); }
-.pill.conditional { color: var(--alert);       border-color: var(--alert); }
-.pill.avoid       { color: var(--st-critical); border-color: var(--st-critical); }
+.pill.prefer      { color: var(--st-good);     border-color: var(--st-good);     background: color-mix(in srgb, var(--st-good) 8%, transparent); }
+.pill.conditional { color: var(--alert);       border-color: var(--alert);       background: color-mix(in srgb, var(--alert) 8%, transparent); }
+.pill.avoid       { color: var(--st-critical); border-color: var(--st-critical); background: color-mix(in srgb, var(--st-critical) 8%, transparent); }
 
-.sei {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  justify-content: flex-end;
-}
-.sei-track {
-  width: 46px; height: 6px;
-  background: var(--surface-sunk);
-  border-radius: 1px;
-  overflow: hidden;
-  flex: none;
-}
-.sei-fill { height: 100%; border-radius: 1px; }
+.sei { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.sei-track { width: 46px; height: 6px; background: var(--surface-sunk); border-radius: 3px; overflow: hidden; flex: none; }
+.sei-fill { height: 100%; border-radius: 3px; }
 
 /* ---------- rulebook ---------- */
 
 .family {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  font-size: 16px;
+  font-weight: 700;
   color: var(--ink);
   border-bottom: 1px solid var(--hair-strong);
-  padding-bottom: 7px;
-  margin: 34px 0 18px;
+  padding-bottom: 8px;
+  margin: 40px 0 18px;
   display: flex;
   justify-content: space-between;
+  align-items: baseline;
   gap: 12px;
   flex-wrap: wrap;
 }
-.family span { color: var(--ink-3); font-weight: 400; letter-spacing: 0.06em; text-transform: none; font-size: 11px; }
+.family span { color: var(--ink-3); font-weight: 500; font-size: 13px; }
 
-.rules {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-  gap: 16px;
-}
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
 .rule {
   background: var(--surface);
   border: 1px solid var(--hair);
   border-radius: var(--r);
-  padding: 16px 17px 15px;
+  padding: 18px 19px 16px;
   display: flex;
   flex-direction: column;
-  gap: 0;
+  box-shadow: var(--shadow);
 }
-.rule-h {
-  display: flex;
-  align-items: baseline;
-  gap: 9px;
-  margin-bottom: 10px;
-}
+.rule-h { display: flex; align-items: baseline; gap: 10px; margin-bottom: 10px; }
 .rule-id {
   font-family: var(--f-mono);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--surface);
-  background: var(--accent);
-  padding: 2px 6px;
-  border-radius: 2px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: 2px 8px;
+  border-radius: 999px;
   flex: none;
 }
-.rule-n {
-  font-size: 15px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  line-height: 1.25;
-}
+.rule-n { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
 .rule dl { margin: 0; }
 .rule dt {
   font-family: var(--f-mono);
-  font-size: 9px;
-  letter-spacing: 0.11em;
+  font-size: 9.5px;
+  letter-spacing: .11em;
   text-transform: uppercase;
   color: var(--ink-3);
-  margin-top: 11px;
+  margin-top: 12px;
 }
-.rule dd { margin: 3px 0 0; font-size: 13.5px; line-height: 1.48; color: var(--ink-2); }
-.rule dd.human { font-family: var(--f-prose); font-size: 14.5px; color: var(--ink); }
+.rule dd { margin: 3px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.rule dd.human { font-family: var(--f-prose); font-style: italic; font-size: 16px; color: var(--ink); }
 .rule dd.trig {
   font-family: var(--f-mono);
   font-size: 11.5px;
-  line-height: 1.55;
+  line-height: 1.6;
   color: var(--ink);
   background: var(--surface-sunk);
-  border-left: 2px solid var(--series-1);
-  padding: 7px 9px;
-  border-radius: 0 2px 2px 0;
+  border-left: 3px solid var(--accent);
+  padding: 8px 10px;
+  border-radius: 0 6px 6px 0;
   overflow-wrap: anywhere;
 }
 .rule-f {
   display: flex;
   flex-wrap: wrap;
   gap: 6px 14px;
-  margin-top: 13px;
-  padding-top: 11px;
+  margin-top: auto;
+  padding-top: 12px;
   border-top: 1px solid var(--hair);
   font-family: var(--f-mono);
-  font-size: 9.5px;
-  letter-spacing: 0.07em;
+  font-size: 10px;
+  letter-spacing: .06em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
+.rule dl + .rule-f { margin-top: 14px; }
 .rule-f b { color: var(--ink); font-weight: 600; }
 
 /* ---------- staging ---------- */
 
-.nodes { display: flex; flex-direction: column; gap: 2px; }
+.nodes {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
 .node {
   display: grid;
   grid-template-columns: 26px minmax(0,1fr) 132px 62px;
   gap: 14px;
   align-items: center;
-  padding: 12px 14px 12px 8px;
+  padding: 13px 16px 13px 10px;
   border-bottom: 1px solid var(--hair);
 }
+.node:last-child { border-bottom: 0; }
 .node:hover { background: var(--surface-sunk); }
 .node.top3 { background: var(--accent-soft); }
-.node-rk {
-  font-family: var(--f-mono);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-3);
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-}
+.node-rk { font-family: var(--f-mono); font-size: 12px; font-weight: 600; color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
 .node.top3 .node-rk { color: var(--accent); }
-.node-nm { font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.3; }
-.node-meta {
-  font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  color: var(--ink-3);
-  margin-top: 3px;
-}
-.node-note { font-size: 12.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.4; max-width: 58ch; }
-.bars { display: flex; height: 9px; border-radius: 1px; overflow: hidden; background: var(--surface-sunk); }
+.node-nm { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.3; }
+.node-meta { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); margin-top: 3px; }
+.node-note { font-size: 13px; color: var(--ink-2); margin-top: 4px; line-height: 1.45; max-width: 60ch; }
+.bars { display: flex; height: 9px; border-radius: 5px; overflow: hidden; background: var(--surface-sunk); }
 .bars i { display: block; height: 100%; }
-.node-sc {
-  font-family: var(--f-mono);
-  font-size: 17px;
-  font-weight: 600;
-  text-align: right;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
+.node-sc { font-family: var(--f-mono); font-size: 17px; font-weight: 600; text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
 @media (max-width: 700px) {
   .node { grid-template-columns: 24px minmax(0,1fr) 56px; }
   .node > .node-rk { grid-area: 1 / 1; }
@@ -766,190 +905,136 @@ body {
 
 pre.code {
   font-family: var(--f-mono);
-  font-size: 11.5px;
-  line-height: 1.62;
-  background: var(--surface-sunk);
-  border: 1px solid var(--hair);
+  font-size: 12px;
+  line-height: 1.65;
+  background: var(--navy);
+  color: #dbe5f1;
+  border: 1px solid var(--navy-line);
   border-radius: var(--r);
-  padding: 15px 16px;
+  padding: 16px 18px;
   overflow-x: auto;
-  color: var(--ink);
   margin: 0;
 }
-pre.code .k { color: var(--series-1); }
-pre.code .s { color: var(--st-good); }
-pre.code .c { color: var(--ink-3); font-style: italic; }
+pre.code .k { color: #7fb2ff; }
+pre.code .s { color: var(--electric); }
+pre.code .c { color: #8193ad; font-style: italic; }
 
-.flow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  gap: 0;
-  margin-block: 4px 26px;
-}
+.flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin-block: 4px 26px; }
 .flow-step {
-  flex: 1 1 158px;
+  flex: 1 1 170px;
   border: 1px solid var(--hair);
-  border-right: 0;
-  padding: 14px 15px;
+  border-radius: var(--r);
+  padding: 16px 16px;
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
-.flow-step:last-child { border-right: 1px solid var(--hair); }
-.flow-step.hi { background: var(--accent-soft); border-color: var(--accent); position: relative; z-index: 1; }
-.flow-k {
-  font-family: var(--f-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--ink-3);
-}
-.flow-t { font-size: 14px; font-weight: 600; margin-top: 5px; color: var(--ink); line-height: 1.25; }
-.flow-d { font-size: 12.5px; color: var(--ink-2); margin-top: 5px; line-height: 1.45; }
-@media (max-width: 620px) {
-  .flow-step { border-right: 1px solid var(--hair); border-bottom: 0; }
-  .flow-step:last-child { border-bottom: 1px solid var(--hair); }
-}
+.flow-step.hi { background: var(--accent-soft); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.flow-k { font-family: var(--f-mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); }
+.flow-t { font-size: 16px; font-weight: 700; margin-top: 6px; color: var(--ink); line-height: 1.25; }
+.flow-d { font-size: 13px; color: var(--ink-2); margin-top: 6px; line-height: 1.5; }
 
-/* ---------- log ---------- */
+/* ---------- forms + log ---------- */
 
-.logform {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 10px;
-  align-items: end;
-}
+.logform { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; align-items: end; }
 .field label {
   display: block;
   font-family: var(--f-mono);
-  font-size: 9px;
-  letter-spacing: 0.11em;
+  font-size: 10px;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--ink-3);
-  margin-bottom: 5px;
+  margin-bottom: 6px;
 }
 .field input, .field select, .field textarea {
   width: 100%;
   font-family: var(--f-ui);
-  font-size: 13.5px;
+  font-size: 14px;
   color: var(--ink);
-  background: var(--surface);
+  background: var(--ground);
   border: 1px solid var(--hair-strong);
-  border-radius: var(--r);
-  padding: 8px 9px;
+  border-radius: var(--r-sm);
+  padding: 9px 10px;
 }
-.field textarea { resize: vertical; min-height: 62px; font-size: 13.5px; }
+.field input:focus, .field select:focus, .field textarea:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: var(--accent); }
+.field textarea { resize: vertical; min-height: 64px; }
 .btn {
   appearance: none;
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: var(--accent);
-  color: var(--surface);
-  border: 1px solid var(--accent);
-  border-radius: var(--r);
-  padding: 9px 16px;
+  font-family: var(--f-ui);
+  font-size: 13.5px;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--ground);
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  padding: 10px 18px;
   cursor: pointer;
   white-space: nowrap;
 }
-.btn:hover { filter: brightness(1.12); }
-.btn.ghost {
-  background: none;
-  color: var(--ink-2);
-  border-color: var(--hair-strong);
-}
-.btn.ghost:hover { color: var(--ink); background: var(--surface-sunk); filter: none; }
+.btn:hover { background: var(--accent); border-color: var(--accent); }
+.btn.ghost { background: none; color: var(--ink-2); border-color: var(--hair-strong); }
+.btn.ghost:hover { color: var(--ink); background: var(--surface-sunk); }
 
-.entries { margin-top: 20px; display: flex; flex-direction: column; gap: 0; }
-.entry {
-  display: grid;
-  grid-template-columns: 84px minmax(0,1fr);
-  gap: 14px;
-  padding: 12px 0;
-  border-top: 1px solid var(--hair);
-}
-.entry-w {
-  font-family: var(--f-mono);
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  color: var(--ink-3);
-  line-height: 1.5;
-}
-.entry-b { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
-.entry-b b { color: var(--ink); font-weight: 600; }
+.entries { margin-top: 20px; display: flex; flex-direction: column; }
+.entry { display: grid; grid-template-columns: 90px minmax(0,1fr); gap: 14px; padding: 13px 0; border-top: 1px solid var(--hair); }
+.entry-w { font-family: var(--f-mono); font-size: 10.5px; color: var(--ink-3); line-height: 1.5; }
+.entry-b { font-size: 14px; color: var(--ink-2); line-height: 1.5; }
+.entry-b b { color: var(--ink); font-weight: 700; }
 .entry-tag {
   font-family: var(--f-mono);
-  font-size: 9.5px;
+  font-size: 10px;
   font-weight: 600;
-  letter-spacing: 0.07em;
   color: var(--accent);
-  border: 1px solid var(--accent);
-  border-radius: 2px;
-  padding: 1px 5px;
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 1px 7px;
   margin-right: 7px;
 }
 @media (max-width: 560px) { .entry { grid-template-columns: 1fr; gap: 5px; } }
 
-/* ---------- footnote ---------- */
+/* ---------- footnotes + badges ---------- */
 
 .fn {
-  font-family: var(--f-mono);
-  font-size: 10.5px;
-  line-height: 1.65;
+  font-size: 13px;
+  line-height: 1.6;
   color: var(--ink-3);
-  letter-spacing: 0.02em;
-  margin-top: 12px;
-  max-width: 84ch;
+  margin-top: 14px;
+  max-width: 90ch;
 }
-.fn b { color: var(--ink-2); font-weight: 500; }
+.fn b { color: var(--ink-2); font-weight: 700; }
 
-.modeled {
+.modeled, .sourced {
   display: inline-block;
   font-family: var(--f-mono);
-  font-size: 8.5px;
+  font-size: 9px;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: .1em;
   text-transform: uppercase;
-  color: var(--alert);
-  border: 1px solid var(--alert);
-  border-radius: 2px;
-  padding: 1px 5px;
+  border-radius: 999px;
+  padding: 1px 8px;
   vertical-align: 2px;
   margin-left: 8px;
+  border: 1px solid;
 }
-.sourced {
-  display: inline-block;
-  font-family: var(--f-mono);
-  font-size: 8.5px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--series-1);
-  border: 1px solid var(--series-1);
-  border-radius: 2px;
-  padding: 1px 5px;
-  vertical-align: 2px;
-  margin-left: 8px;
-}
+.modeled { color: var(--alert); border-color: var(--alert); }
+.sourced { color: var(--series-1); border-color: var(--series-1); }
 
-.cite-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
-.cite-list li { font-size: 12.5px; color: var(--ink-2); line-height: 1.5; padding-left: 18px; position: relative; }
-.cite-list li::before { content: "→"; position: absolute; left: 0; color: var(--series-1); }
+.cite-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px 28px; }
+.cite-list li { font-size: 13.5px; color: var(--ink-2); line-height: 1.5; padding-left: 18px; position: relative; }
+.cite-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
 .cite-list a { color: var(--ink); text-decoration-color: var(--hair-strong); }
-.cite-list a:hover { text-decoration-color: var(--ink); }
+.cite-list a:hover { text-decoration-color: var(--accent); }
 
 .fix-tag {
   display: inline-block;
   font-family: var(--f-mono);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: .08em;
   text-transform: uppercase;
   color: var(--st-good);
   border: 1px solid var(--st-good);
-  border-radius: 2px;
-  padding: 1px 6px;
+  border-radius: 999px;
+  padding: 1px 8px;
   margin-left: 8px;
 }
 
@@ -958,95 +1043,127 @@ pre.code .c { color: var(--ink-3); font-style: italic; }
 .livebadge {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 7px;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: .1em;
   text-transform: uppercase;
   color: var(--st-good);
 }
-.livebadge i {
-  width: 7px; height: 7px;
-  border-radius: 50%;
-  background: var(--st-good);
-  animation: sixpulse 1.8s ease-in-out infinite;
-}
+.livebadge i { width: 8px; height: 8px; border-radius: 50%; background: var(--st-good); animation: sixpulse 1.8s ease-in-out infinite; }
 .livebadge.paused { color: var(--ink-3); }
 .livebadge.paused i { background: var(--ink-3); animation: none; }
 @keyframes sixpulse {
   0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.35; transform: scale(0.7); }
+  50% { opacity: .35; transform: scale(.7); }
 }
 
-.dot-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-2); align-items: center; }
+.dot-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-family: var(--f-mono); font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); align-items: center; }
 .swatch.circle { border-radius: 50%; }
 
-.ticker { display: flex; flex-direction: column; gap: 0; max-height: 336px; overflow-y: auto; }
-.tick-row { display: grid; grid-template-columns: 52px 1fr; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--hair); font-size: 12.5px; }
-.tick-time { font-family: var(--f-mono); font-size: 9.5px; color: var(--ink-3); white-space: nowrap; padding-top: 1px; }
-.tick-body b { color: var(--ink); font-weight: 600; }
-.tick-body .arrow { color: var(--accent); font-weight: 600; }
-.tick-sub { display: block; color: var(--ink-3); font-family: var(--f-mono); font-size: 10px; margin-top: 2px; }
-.tick-empty { color: var(--ink-3); font-size: 12.5px; padding: 10px 0; }
+.ticker { display: flex; flex-direction: column; max-height: 336px; overflow-y: auto; }
+.tick-row { display: grid; grid-template-columns: 54px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--hair); font-size: 13px; }
+.tick-time { font-family: var(--f-mono); font-size: 10px; color: var(--ink-3); white-space: nowrap; padding-top: 2px; }
+.tick-body b { color: var(--ink); font-weight: 700; }
+.tick-row .arrow { color: var(--accent); font-weight: 600; }
+.tick-sub { display: block; color: var(--ink-3); font-family: var(--f-mono); font-size: 10.5px; margin-top: 2px; }
+.tick-empty { color: var(--ink-3); font-size: 13px; padding: 10px 0; }
 
-.reportcard { border: 1px solid var(--hair); border-radius: var(--r); padding: 10px 12px; margin-bottom: 8px; background: var(--surface); }
+.reportcard { border: 1px solid var(--hair); border-radius: var(--r-sm); padding: 11px 13px; margin-bottom: 8px; background: var(--ground); }
 .reportcard:last-child { margin-bottom: 0; }
 .reportcard-h { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.reportcard-h b { font-size: 13px; color: var(--ink); }
-.reportcard p { margin: 5px 0 8px; font-size: 12.5px; color: var(--ink-2); line-height: 1.4; }
+.reportcard-h b { font-size: 13.5px; color: var(--ink); }
+.reportcard p { margin: 5px 0 8px; font-size: 13px; color: var(--ink-2); line-height: 1.45; }
 .decaybar { height: 4px; background: var(--surface-sunk); border-radius: 2px; overflow: hidden; }
 .decaybar i { display: block; height: 100%; background: var(--alert); border-radius: 2px; }
-.report-empty { color: var(--ink-3); font-size: 12.5px; }
+.report-empty { color: var(--ink-3); font-size: 13px; }
 
-.sev-tag { display: inline-block; font-family: var(--f-mono); font-size: 9px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 2px; border: 1px solid; flex: none; }
+.sev-tag { display: inline-block; font-family: var(--f-mono); font-size: 9.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; border: 1px solid; flex: none; }
 .sev-tag.elevated { color: var(--st-warning); border-color: var(--st-warning); }
 .sev-tag.heavy { color: var(--alert); border-color: var(--alert); }
 .sev-tag.severe { color: var(--st-critical); border-color: var(--st-critical); }
 
 svg text { font-family: var(--f-mono); }
 
+/* ---------- footer ---------- */
+
+.site-foot {
+  background: var(--navy);
+  color: var(--on-navy-2);
+  font-size: 13.5px;
+  padding-block: 34px;
+}
+.site-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 32px; }
+.site-foot b { color: var(--on-navy); font-weight: 600; }
+.site-foot a { color: var(--electric); }
+.site-foot code { background: var(--navy-2); color: var(--on-navy); }
+.callout code { background: color-mix(in srgb, var(--ink) 8%, transparent); }
+
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
 }
 </style>
+</head>
+<body>
 
-<div class="wrap">
-  <header class="titleblock">
-    <div class="tb-top">
-      <div>
-        <h1 class="tb-name">Sixth<br><em>Sense</em></h1>
-        <p class="tb-sub">Perception-led routing &amp; staging · Austin AV fleet</p>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="hero-kicker">Portfolio project · Austin, TX</p>
+      <h1>Sixth <em>Sense</em></h1>
+      <p class="hero-sub">Anticipatory routing, corridor scoring and live fleet coordination for autonomous ride-hail in Austin.</p>
+      <div class="hero-intro">
+        <p>I started this project because I wanted to explore how an autonomous vehicle fleet could make better routing decisions by balancing travel time against what it actually costs to operate the car. I wanted to build something practical that goes beyond displaying data: a scoring system that evaluates Austin's streets and waiting spots, and then uses those scores to pick the more efficient option.</p>
+        <p>Everything on this page is computed live in your browser. The method comes first, then the results, and the part I'd start with is the fleet simulation.</p>
       </div>
-      <div class="tb-meta">
-        <div><span>Service area</span><b>Austin, TX core</b></div>
-        <div><span>Platform</span><b>Uber-dispatched AV</b></div>
-        <div><span>Vehicle</span><b>Jaguar I-PACE BEV</b></div>
-        <div><span>Layer</span><b>Advisory, non-safety</b></div>
-        <div><span>Rules</span><b>15 across 5 families</b></div>
-        <div><span>Revision</span><b>B · 2026-09-14</b></div>
+      <p class="hero-by">By <b>Hana Aly</b> · Independent concept, not affiliated with Waymo, Uber or the City of Austin</p>
+      <div class="hero-cta">
+        <a class="cta primary" href="#" data-goto="tab-live"><span class="pulse"></span>Run the live simulation</a>
+        <a class="cta secondary" href="#" data-goto="tab-corridors">See the route scores</a>
       </div>
     </div>
-  </header>
-</div>
+    <aside class="glance" aria-label="Project at a glance">
+      <p class="glance-t">At a glance</p>
+      <dl>
+        <div><dt>Service area</dt><dd>Austin, TX core</dd></div>
+        <div><dt>Platform</dt><dd>Uber-dispatched AV</dd></div>
+        <div><dt>Vehicle</dt><dd>Jaguar I-PACE BEV</dd></div>
+        <div><dt>Layer</dt><dd>Advisory, non-safety</dd></div>
+        <div><dt>Scored</dt><dd>16 corridors · 15 zones</dd></div>
+        <div><dt>Simulated</dt><dd>48 vehicles · 1.5 s tick</dd></div>
+        <div><dt>Rules</dt><dd>15 across 5 families</dd></div>
+        <div><dt>Revision</dt><dd>C · Dec 2026</dd></div>
+      </dl>
+    </aside>
+  </div>
+</header>
 
-<nav class="rail">
+<nav class="rail" aria-label="Sections">
   <div class="rail-inner" role="tablist" aria-label="Sections">
-    <button class="tab" role="tab" id="tab-brief"     aria-controls="pane-brief"     aria-selected="true"><span class="tab-n">01</span>Brief</button>
-    <button class="tab" role="tab" id="tab-landscape" aria-controls="pane-landscape" aria-selected="false"><span class="tab-n">02</span>Landscape</button>
-    <button class="tab" role="tab" id="tab-network"   aria-controls="pane-network"   aria-selected="false"><span class="tab-n">03</span>Network</button>
-    <button class="tab" role="tab" id="tab-corridors" aria-controls="pane-corridors" aria-selected="false"><span class="tab-n">04</span>Corridors</button>
-    <button class="tab" role="tab" id="tab-rulebook"  aria-controls="pane-rulebook"  aria-selected="false"><span class="tab-n">05</span>Rulebook</button>
+    <button class="tab" role="tab" id="tab-brief"     aria-controls="pane-brief"     aria-selected="true"><span class="tab-n">01</span>Overview</button>
+    <span class="tab-group" aria-hidden="true">Method</span>
+    <button class="tab" role="tab" id="tab-landscape" aria-controls="pane-landscape" aria-selected="false"><span class="tab-n">02</span>Context</button>
+    <button class="tab" role="tab" id="tab-network"   aria-controls="pane-network"   aria-selected="false"><span class="tab-n">03</span>Demand model</button>
+    <button class="tab" role="tab" id="tab-rulebook"  aria-controls="pane-rulebook"  aria-selected="false"><span class="tab-n">04</span>Rulebook</button>
+    <span class="tab-group" aria-hidden="true">Results</span>
+    <button class="tab" role="tab" id="tab-corridors" aria-controls="pane-corridors" aria-selected="false"><span class="tab-n">05</span>Route scores</button>
     <button class="tab" role="tab" id="tab-staging"   aria-controls="pane-staging"   aria-selected="false"><span class="tab-n">06</span>Staging</button>
-    <button class="tab" role="tab" id="tab-live"      aria-controls="pane-live"      aria-selected="false"><span class="tab-n">07</span>Live Coverage</button>
+    <button class="tab tab-live" role="tab" id="tab-live" aria-controls="pane-live" aria-selected="false"><span class="dot" aria-hidden="true"></span><span class="tab-n">07</span>Live simulation</button>
+    <span class="tab-group" aria-hidden="true">Appendix</span>
     <button class="tab" role="tab" id="tab-integrate" aria-controls="pane-integrate" aria-selected="false"><span class="tab-n">08</span>Integration</button>
   </div>
 </nav>
 
-<div class="wrap">
+<main class="wrap">
 
-<!-- ============================ 01 BRIEF ============================ -->
+<!-- ============================ 01 OVERVIEW ============================ -->
 <section class="pane" id="pane-brief" role="tabpanel" aria-labelledby="tab-brief">
+
+  <div class="pane-head">
+    <p class="kicker">01 · Overview</p>
+    <h2>The problem: fleets react to traffic instead of anticipating it</h2>
+  </div>
 
   <p class="lede">A human driver reads the road two blocks ahead. They see the queue building on the street they were about to turn onto, so they keep going straight and take the next right instead. No map told them to do that. <strong>Sixth Sense is the layer that gives an autonomous fleet that same instinct,</strong> then spends it on arriving sooner, picking up cleaner, and burning fewer kilowatt-hours.</p>
 
@@ -1073,10 +1190,33 @@ svg text { font-family: var(--f-mono); }
     </div>
   </div>
 
+  <nav class="path" aria-label="How to read this project">
+    <a class="path-step" href="#" data-goto="tab-brief">
+      <div class="path-n">01 · Problem</div>
+      <div class="path-t">Why reactive routing falls short</div>
+      <div class="path-d">The gap between what a car's sensors see and what the map knows. You're here.</div>
+    </a>
+    <a class="path-step" href="#" data-goto="tab-landscape">
+      <div class="path-n">02–04 · Method</div>
+      <div class="path-t">Context, demand and rules</div>
+      <div class="path-d">Austin's transit system, a demand model by zone and hour, and 15 routing rules.</div>
+    </a>
+    <a class="path-step" href="#" data-goto="tab-corridors">
+      <div class="path-n">05–06 · Results</div>
+      <div class="path-t">Route and staging scores</div>
+      <div class="path-d">16 corridors scored on a six-factor index, and every waiting spot ranked.</div>
+    </a>
+    <a class="path-step feature" href="#" data-goto="tab-live">
+      <div class="path-n">07 · Simulation</div>
+      <div class="path-t">Watch the fleet coordinate</div>
+      <div class="path-d">48 simulated vehicles repositioning to cover demand in real time.</div>
+    </a>
+  </nav>
+
   <div class="block">
     <div class="sec-head">
       <h2>The gap this closes</h2>
-      <span class="code">Sec 01.1 · Thesis</span>
+      <span class="code">Thesis</span>
     </div>
     <div class="split">
       <div class="prose">
@@ -1095,7 +1235,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Three levers</h2>
-      <span class="code">Sec 01.2 · Scope</span>
+      <span class="code">Scope</span>
     </div>
     <div class="flow">
       <div class="flow-step hi">
@@ -1137,7 +1277,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>What this is, and what it is not</h2>
-      <span class="code">Sec 01.3 · Boundaries</span>
+      <span class="code">Boundaries</span>
     </div>
     <div class="callout pine">
       <h4>Advisory layer, explicitly outside the safety case</h4>
@@ -1151,12 +1291,17 @@ svg text { font-family: var(--f-mono); }
 <!-- ============================ 02 LANDSCAPE ============================ -->
 <section class="pane" id="pane-landscape" role="tabpanel" aria-labelledby="tab-landscape" hidden>
 
+  <div class="pane-head">
+    <p class="kicker">02 · Method · Context</p>
+    <h2>Austin's transit system, and what the research says</h2>
+  </div>
+
   <p class="lede">Austin has been working on this problem since 1985. Any model of where Waymos should go has to account for the system already on the street, the rail line already under construction, and a growing body of research on what actually happens when a private AV fleet moves into a transit city. This section is built entirely from public sources: CapMetro's own service data, Austin's adopted mobility plan, and peer-reviewed and CPUC-filed research on ride-hail and robotaxi effects. <span class="sourced">Sourced</span></p>
 
   <div class="block">
     <div class="sec-head">
       <h2>The system already here</h2>
-      <span class="code">Sec 02.1 · Capital Metro at a glance</span>
+      <span class="code">Capital Metro at a glance</span>
     </div>
     <div class="stats">
       <div class="stat"><div class="stat-v">72,400</div><div class="stat-l">Weekday bus riders</div><div class="stat-d">CapMetro Bus, Q1 2026. About 35× the "hundreds" of vehicles Waymo has said its Austin fleet will grow to.</div></div>
@@ -1170,13 +1315,13 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Where our own model already agreed, and where it didn't</h2>
-      <span class="code">Sec 02.2 · Corridor overlay</span>
+      <span class="code">Corridor overlay</span>
     </div>
     <div class="split">
       <div class="prose">
-        <p>We overlaid Route 801's actual path against the Corridors tab (§04), which was built independently and earlier for reasons that had nothing to do with transit policy: volatility, pedestrian conflict, curb access. <strong>Three of that route's segments were already scored AVOID</strong>: North Lamar, Guadalupe/The Drag, and South Congress. A model tuned to keep an AV off unpredictable, pedestrian-heavy streets landed, without being told to, on almost the exact spine Austin's busiest bus rapid transit line runs.</p>
-        <p>The overlay also turned up a real conflict, not just a coincidence. The Corridors tab's <strong>downtown default was the Lavaca/Guadalupe pair,</strong> the same streets that carry 801 and 803's dedicated transit-priority lanes through downtown. Recommending that pair as the default through-route put Sixth Sense's own logic in direct competition with the exact lanes the city built to keep buses out of car traffic.</p>
-        <p><strong>Fixed as of this revision</strong> <span class="fix-tag">Applied</span>. The downtown default now points to the Brazos/Colorado pair one block over, which the Corridors tab had already scored higher on curb availability for unrelated reasons. Lavaca/Guadalupe drops from an unconditional default to a conditional one: fine as through-traffic outside peak transit-priority hours, wrong as a place to stop and pick someone up.</p>
+        <p>We overlaid Route 801's actual path against the Route scores tab, which was built independently and earlier for reasons that had nothing to do with transit policy: volatility, pedestrian conflict, curb access. <strong>Three of that route's segments were already scored AVOID</strong>: North Lamar, Guadalupe/The Drag, and South Congress. A model tuned to keep an AV off unpredictable, pedestrian-heavy streets landed, without being told to, on almost the exact spine Austin's busiest bus rapid transit line runs.</p>
+        <p>The overlay also turned up a real conflict, not just a coincidence. The Route scores tab's <strong>downtown default was the Lavaca/Guadalupe pair,</strong> the same streets that carry 801 and 803's dedicated transit-priority lanes through downtown. Recommending that pair as the default through-route put Sixth Sense's own logic in direct competition with the exact lanes the city built to keep buses out of car traffic.</p>
+        <p><strong>Fixed as of this revision</strong> <span class="fix-tag">Applied</span>. The downtown default now points to the Brazos/Colorado pair one block over, which the Route scores tab had already scored higher on curb availability for unrelated reasons. Lavaca/Guadalupe drops from an unconditional default to a conditional one: fine as through-traffic outside peak transit-priority hours, wrong as a place to stop and pick someone up.</p>
       </div>
       <div class="panel">
         <p class="panel-t">Route 801's spine vs. this project's corridor scores</p>
@@ -1188,18 +1333,18 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>What's coming: Project Connect</h2>
-      <span class="code">Sec 02.3 · 2029 horizon</span>
+      <span class="code">2029 horizon</span>
     </div>
     <div class="prose">
       <p>Austin voters approved Project Connect in 2020. Phase 1 light rail (9.8 miles, 15 stops, running from 38th Street down through Downtown to East Riverside) is under construction now, alongside the future Orange Line (North Lamar to Stassney Lane) and Blue Line (Downtown to the airport). Both are targeting revenue service as early as 2029.</p>
-      <p>Two places this changes the model directly. <strong>East Riverside</strong> was already flagged in the Corridors tab as the highest re-survey priority in the set, because "light-rail construction is actively changing lane geometry." It turns out that note describes Phase 1's own alignment. It was written from street-level reasoning first, and this research pass later confirmed it names a real, dated project. <strong>ABIA Airport staging (SN-12)</strong> is currently justified by a long but predictable deadhead from the core, and it gets a real competitor once the Blue Line opens. A rider choosing between a $2.50 rail fare and an Uber-dispatched Waymo for a downtown-to-airport trip is making a genuinely different decision than the one the current staging model assumes.</p>
+      <p>Two places this changes the model directly. <strong>East Riverside</strong> was already flagged in the Route scores tab as the highest re-survey priority in the set, because "light-rail construction is actively changing lane geometry." It turns out that note describes Phase 1's own alignment. It was written from street-level reasoning first, and this research pass later confirmed it names a real, dated project. <strong>ABIA Airport staging (SN-12)</strong> is currently justified by a long but predictable deadhead from the core, and it gets a real competitor once the Blue Line opens. A rider choosing between a $2.50 rail fare and an Uber-dispatched Waymo for a downtown-to-airport trip is making a genuinely different decision than the one the current staging model assumes.</p>
     </div>
   </div>
 
   <div class="block">
     <div class="sec-head">
       <h2>Does ride-hail help or hurt transit? It depends.</h2>
-      <span class="code">Sec 02.4 · Substitution research</span>
+      <span class="code">Substitution research</span>
     </div>
     <div class="split">
       <div class="prose">
@@ -1208,7 +1353,7 @@ svg text { font-family: var(--f-mono); }
       </div>
       <div class="panel">
         <p class="panel-t">A fifth rule family, added from this research</p>
-        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0 0 10px">Families A through D predate this research pass. The substitution evidence above justified adding a new one, now live in the Rulebook (§05) as <strong>Family E · Transit awareness</strong>:</p>
+        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0 0 10px">Families A through D predate this research pass. The substitution evidence above justified adding a new one, now live in the Rulebook as <strong>Family E · Transit awareness</strong>:</p>
         <div style="border:1px solid var(--hair);border-radius:var(--r);padding:13px 14px;background:var(--surface)">
           <div style="font-family:var(--f-mono);font-size:10px;color:var(--accent);font-weight:700;letter-spacing:.06em">E-01 · TRANSIT-AWARE DISPATCH <span class="fix-tag">Added</span></div>
           <p style="font-size:13px;color:var(--ink);margin:8px 0 0;line-height:1.5"><em>"If a frequent bus or train covers this exact trip right now, I'm probably not the fastest or cheapest option, so let the app know."</em></p>
@@ -1221,19 +1366,19 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>The empty-miles problem</h2>
-      <span class="code">Sec 02.5 · A real tension, not a solved one</span>
+      <span class="code">A real tension, not a solved one</span>
     </div>
     <div class="callout">
       <h4>This project's staging premise has a real cost attached to it</h4>
       <p>Independent analysis of California robotaxi filings puts Waymo's miles-traveled multiplier (total miles driven per passenger mile delivered) at <strong>1.71</strong>, compared to 1.49 for New York's existing high-volume for-hire fleet. Roughly 44 to 45% of Waymo's California miles carry no passenger at all. NACTO has warned that, left unmanaged, this is exactly how AVs increase citywide VMT and undermine transit even while individual rides feel efficient to the person taking them.</p>
-      <p><strong>Pre-positioning doesn't get a pass here.</strong> The Staging (§06) and Live Coverage (§07) tabs exist to cut rider wait time by moving idle vehicles toward anticipated demand before a trip is even requested, but every one of those repositioning miles is, structurally, the same empty mile this research is describing. Rule C-01 ("never circle, park stationary instead") and the Live Coverage anti-redundancy check ("don't send a second car to a zone that already has one committed") are real mitigations, but they don't make the tradeoff disappear. <code>DEMAND_PER_VEHICLE</code> is the actual dial here. Raise it and the fleet holds a thinner, more reactive posture: fewer deadhead miles, but longer rider waits. Lower it and coverage gets proactive, at a real cost in energy and congestion. A production deployment needs that dial set by a measured VMT budget, not a guess, and it needs to report its own multiplier the way Waymo's regulatory filings already do.</p>
+      <p><strong>Pre-positioning doesn't get a pass here.</strong> The Staging and Live simulation tabs exist to cut rider wait time by moving idle vehicles toward anticipated demand before a trip is even requested, but every one of those repositioning miles is, structurally, the same empty mile this research is describing. Rule C-01 ("never circle, park stationary instead") and the Live Coverage anti-redundancy check ("don't send a second car to a zone that already has one committed") are real mitigations, but they don't make the tradeoff disappear. <code>DEMAND_PER_VEHICLE</code> is the actual dial here. Raise it and the fleet holds a thinner, more reactive posture: fewer deadhead miles, but longer rider waits. Lower it and coverage gets proactive, at a real cost in energy and congestion. A production deployment needs that dial set by a measured VMT budget, not a guess, and it needs to report its own multiplier the way Waymo's regulatory filings already do.</p>
     </div>
   </div>
 
   <div class="block">
     <div class="sec-head">
       <h2>Who isn't being served today</h2>
-      <span class="code">Sec 02.6 · Equity</span>
+      <span class="code">Equity</span>
     </div>
     <div class="split">
       <div class="prose">
@@ -1247,7 +1392,7 @@ svg text { font-family: var(--f-mono); }
           <table class="dt" style="font-size:12.5px">
             <thead><tr><th>Mode</th><th>Best at</th><th class="note">Sixth Sense's stance</th></tr></thead>
             <tbody>
-              <tr><td class="nm">CapMetro Rapid (801/803)</td><td>High-frequency trunk corridors</td><td class="note">Defer. Never the through-route default on their spine; see §02.2 fix.</td></tr>
+              <tr><td class="nm">CapMetro Rapid (801/803)</td><td>High-frequency trunk corridors</td><td class="note">Defer. Never the through-route default on their spine; see the corridor overlay fix above.</td></tr>
               <tr><td class="nm">CapMetro Rail</td><td>Fixed, scheduled, cheap long-haul</td><td class="note">Complement. Dispatch-aware handoff (E-01) rather than competing on price.</td></tr>
               <tr><td class="nm">CapMetro Bikeshare</td><td>Short first/last-mile hops</td><td class="note">Complement. Genuinely different trip length, little overlap.</td></tr>
               <tr><td class="nm">Human-driven Uber/Lyft</td><td>Anywhere, anytime, today</td><td class="note">Direct competitor. Same app, same rider: this comes down to dispatch quality.</td></tr>
@@ -1262,7 +1407,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Sources</h2>
-      <span class="code">Sec 02.7</span>
+      <span class="code">Public sources</span>
     </div>
     <ul class="cite-list">
       <li><a href="https://www.capmetro.org/rapid" target="_blank" rel="noopener">Capital Metro: Rapid (801/803 route pages)</a></li>
@@ -1293,6 +1438,11 @@ svg text { font-family: var(--f-mono); }
 <!-- ============================ 03 NETWORK ============================ -->
 <section class="pane" id="pane-network" role="tabpanel" aria-labelledby="tab-network" hidden>
 
+  <div class="pane-head">
+    <p class="kicker">03 · Method · Demand model</p>
+    <h2>Where riders are, hour by hour</h2>
+  </div>
+
   <p class="lede">Demand isn't a heat blob. It's the sum of generators that run on different clocks. An office tower and a bar on Rainey want cars at opposite ends of the day, and a staging plan that ignores which is which will always be two hours late.</p>
 
   <div class="controls">
@@ -1322,7 +1472,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block" style="margin-top:44px">
     <div class="sec-head">
       <h2>Demand index by zone and time block</h2>
-      <span class="code">Sec 02.2 · Generator model <span class="modeled">Modeled</span></span>
+      <span class="code">Generator model <span class="modeled">Modeled</span></span>
     </div>
     <div class="tblscroll">
       <table class="heat" id="heatmap"></table>
@@ -1333,6 +1483,11 @@ svg text { font-family: var(--f-mono); }
 
 <!-- ============================ 04 CORRIDORS ============================ -->
 <section class="pane" id="pane-corridors" role="tabpanel" aria-labelledby="tab-corridors" hidden>
+
+  <div class="pane-head">
+    <p class="kicker">05 · Results · Route scores</p>
+    <h2>Scoring 16 Austin corridors on six factors</h2>
+  </div>
 
   <p class="lede">Ask which streets a Waymo should take and the honest answer is that it depends on six things at once. The Segment Efficiency Index makes that dependency explicit rather than burying it in a routing cost function nobody can read.</p>
 
@@ -1393,6 +1548,11 @@ svg text { font-family: var(--f-mono); }
 <!-- ============================ 05 RULEBOOK ============================ -->
 <section class="pane" id="pane-rulebook" role="tabpanel" aria-labelledby="tab-rulebook" hidden>
 
+  <div class="pane-head">
+    <p class="kicker">04 · Method · Rulebook</p>
+    <h2>Fifteen rules, from driver instinct to machine trigger</h2>
+  </div>
+
   <p class="lede">Every rule below starts as a sentence a driver would say out loud, and ends as a threshold a machine can evaluate. If a rule cannot survive that translation it does not belong in the book.</p>
 
   <div class="split" style="align-items:stretch;margin-bottom:10px">
@@ -1414,6 +1574,11 @@ svg text { font-family: var(--f-mono); }
 
 <!-- ============================ 06 STAGING ============================ -->
 <section class="pane" id="pane-staging" role="tabpanel" aria-labelledby="tab-staging" hidden>
+
+  <div class="pane-head">
+    <p class="kicker">06 · Results · Staging</p>
+    <h2>Where idle cars should wait, and why</h2>
+  </div>
 
   <p class="lede">An idle vehicle is a decision, not a pause. The Staging Position Score ranks every legal waiting spot in the service area against the demand that's about to show up, the cost of reaching it, and whether the curb will actually work when a rider walks up.</p>
 
@@ -1456,7 +1621,7 @@ svg text { font-family: var(--f-mono); }
 
   <div class="sec-head">
     <h2>Ranked staging nodes</h2>
-    <span class="code">Sec 05.2 · <span id="stagectx">—</span></span>
+    <span class="code"><span id="stagectx">—</span></span>
   </div>
   <div class="nodes" id="nodelist"></div>
   <div class="legend" style="margin-top:16px">
@@ -1471,35 +1636,51 @@ svg text { font-family: var(--f-mono); }
 <!-- ============================ 07 LIVE COVERAGE ============================ -->
 <section class="pane" id="pane-live" role="tabpanel" aria-labelledby="tab-live" hidden>
 
+  <div class="pane-head">
+    <p class="kicker">07 · Live simulation</p>
+    <h2>A 48-vehicle fleet, coordinating in real time</h2>
+  </div>
+
   <p class="lede">A staging plan picked once a shift is just a snapshot. This is the same fleet a minute later: vehicles reporting position, a coordinator matching surplus to deficit before a rider ever opens the app, and every dispatch checked against what the rest of the fleet already committed to.</p>
 
-  <div class="callout pine">
-    <h4>What's actually running on this tab</h4>
-    <p><strong>The coordination algorithm is real and live.</strong> It re-runs in your browser roughly every 1.5 seconds, recomputing demand, checking which zones sit below target, matching the nearest free vehicle to the largest gap, and refusing to send a second car to a zone that already has one en route. That refusal is the entire point of fleet-to-fleet awareness, and you can watch it happen in the ticker on the right.</p>
-      <p><strong>What isn't real:</strong> the 48 vehicles are a simulated fleet, not Waymo's actual cars. No outside party has access to that telemetry, and this project is an independent concept, not affiliated with or endorsed by Waymo. The reports you submit below are stored in this browser only, the same way the field-intel log on the Staging tab works. The <a href="#" data-goto="tab-integrate" style="color:inherit">Integration tab</a> gives the exact message schema this would run on against real fleet and rider data.</p>
+  <div class="stage">
+    <div class="controls">
+      <span class="livebadge" id="livebadge"><i></i><span id="livebadge-text">Live</span></span>
+      <div class="segbar" id="playbar" role="group" aria-label="Simulation control"></div>
+      <span class="ctl-label" id="live-clock">—</span>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="mapwrap" id="livemapwrap"></div>
+        <div class="dot-legend" style="margin-top:12px">
+          <span class="legend-item"><span class="swatch circle" style="background:var(--st-good)"></span>Available</span>
+          <span class="legend-item"><span class="swatch circle" style="background:var(--st-warning)"></span>Repositioning</span>
+          <span class="legend-item"><span class="swatch circle" style="background:var(--ink-3)"></span>On trip</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--st-critical);border-radius:50%;opacity:.85"></span>Dashed ring = zone below target</span>
+        </div>
+      </div>
+      <div>
+        <p class="panel-t">Dispatch ticker</p>
+        <div class="ticker" id="ticker"></div>
+      </div>
+    </div>
   </div>
 
   <div class="stats" id="live-stats"></div>
 
-  <div class="controls">
-    <span class="livebadge" id="livebadge"><i></i><span id="livebadge-text">Live</span></span>
-    <div class="segbar" id="playbar" role="group" aria-label="Simulation control"></div>
-    <span class="ctl-label" id="live-clock">—</span>
+  <div class="callout pine">
+    <h4>What's actually running on this tab</h4>
+    <p><strong>The coordination algorithm is real and live.</strong> It re-runs in your browser roughly every 1.5 seconds, recomputing demand, checking which zones sit below target, matching the nearest free vehicle to the largest gap, and refusing to send a second car to a zone that already has one en route. That refusal is the entire point of fleet-to-fleet awareness, and you can watch it happen in the ticker above.</p>
+    <p><strong>What isn't real:</strong> the 48 vehicles are a simulated fleet, not Waymo's actual cars. No outside party has access to that telemetry, and this project is an independent concept, not affiliated with or endorsed by Waymo. The reports you submit below are stored in this browser only, the same way the field-intel log on the Integration tab works. The <a href="#" data-goto="tab-integrate" style="color:inherit">Integration tab</a> gives the exact message schema this would run on against real fleet and rider data.</p>
   </div>
 
-  <div class="split" style="margin-top:6px">
+  <div class="callout pine tested">
+    <span class="tested-badge">Tested</span>
     <div>
-      <div class="mapwrap" id="livemapwrap"></div>
-      <div class="dot-legend" style="margin-top:14px">
-        <span class="legend-item"><span class="swatch circle" style="background:var(--st-good)"></span>Available</span>
-        <span class="legend-item"><span class="swatch circle" style="background:var(--st-warning)"></span>Repositioning</span>
-        <span class="legend-item"><span class="swatch circle" style="background:var(--ink-3)"></span>On trip</span>
-        <span class="legend-item"><span class="swatch" style="background:var(--st-critical);border-radius:50%;opacity:.85"></span>Ring = zone below target</span>
-      </div>
-    </div>
-    <div class="panel">
-      <p class="panel-t">Dispatch ticker</p>
-      <div class="ticker" id="ticker"></div>
+      <h4>How the dispatch logic is checked</h4>
+      <p>The coordinator is covered by an automated test (<code>test.js</code> in the project repo) that runs 3,000 simulation cycles across all six time blocks and checks three rules after every cycle: the fleet always has exactly 48 vehicles, no zone is sent more cars than it needs, and no zone gives away cars below its own target.</p>
+      <p>The third check caught a real bug. The coordinator built its list of spare cars once per cycle and never re-checked it, so it could drain a zone below target and then pull cars back on the next cycle. After the fix, all three checks pass and the fleet makes roughly half as many repositioning trips.</p>
     </div>
   </div>
 
@@ -1548,12 +1729,17 @@ svg text { font-family: var(--f-mono); }
 <!-- ============================ 08 INTEGRATION ============================ -->
 <section class="pane" id="pane-integrate" role="tabpanel" aria-labelledby="tab-integrate" hidden>
 
+  <div class="pane-head">
+    <p class="kicker">08 · Appendix · Integration</p>
+    <h2>How this would plug into a real fleet</h2>
+  </div>
+
   <p class="lede">None of this is useful as a document. It is useful as two JSON objects on a message bus, a console a dispatcher actually watches, and a feedback loop that scores the rules against what really happened.</p>
 
   <div class="block">
     <div class="sec-head">
       <h2>Where the layer sits</h2>
-      <span class="code">Sec 06.1 · Architecture</span>
+      <span class="code">Architecture</span>
     </div>
     <div class="flow">
       <div class="flow-step">
@@ -1587,7 +1773,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Message contracts</h2>
-      <span class="code">Sec 06.2 · Schema</span>
+      <span class="code">Schema</span>
     </div>
     <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
       <div>
@@ -1654,7 +1840,7 @@ svg text { font-family: var(--f-mono); }
 }</pre>
       </div>
     </div>
-    <p class="fn" style="margin-top:16px">The <b>Live Coverage</b> tab runs a client-side simulation of this same exchange (a coordinator receiving positions, computing coverage, and emitting directives) on a 1.5 s tick instead of a message bus. Its dispatch decisions serialize to the same shape as <code>RouteAdvisory.effect</code> above, shown below as the production contract for that loop.</p>
+    <p class="fn" style="margin-top:16px">The <b>Live simulation</b> tab runs a client-side simulation of this same exchange (a coordinator receiving positions, computing coverage, and emitting directives) on a 1.5 s tick instead of a message bus. Its dispatch decisions serialize to the same shape as <code>RouteAdvisory.effect</code> above, shown below as the production contract for that loop.</p>
   </div>
 
   <div class="block">
@@ -1683,7 +1869,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Replacing the synthetic inputs</h2>
-      <span class="code">Sec 06.3 · Data plan</span>
+      <span class="code">Data plan</span>
     </div>
     <div class="tblscroll">
       <table class="dt">
@@ -1695,7 +1881,7 @@ svg text { font-family: var(--f-mono); }
           <tr><td class="nm">Rule thresholds</td><td>First-principles estimates</td><td>Scored firings, nightly precision/recall</td><td class="note">A firing is a true positive if the avoided link's realised travel time exceeded its prediction by the margin the rule claimed.</td></tr>
           <tr><td class="nm">Energy curve</td><td>Drag + constant overhead</td><td>Vehicle CAN pack-power logs vs. speed and ambient</td><td class="note">Split HVAC from compute; the Austin summer term is large enough to warrant its own coefficient.</td></tr>
           <tr><td class="nm">Event calendar</td><td>Hand-entered</td><td>ACL, Q2 Stadium, Moody Center, DKR, Circuit of the Americas feeds</td><td class="note">Egress time matters more than start time. Ingest doors-close, not doors-open.</td></tr>
-          <tr><td class="nm">Fleet position</td><td>Simulated, in-browser</td><td>Vehicle CAN/GPS broadcast over the fleet's internal mesh, ~1 Hz</td><td class="note">The coordinator becomes a server process; the tick loop shown on the Live Coverage tab is otherwise unchanged.</td></tr>
+          <tr><td class="nm">Fleet position</td><td>Simulated, in-browser</td><td>Vehicle CAN/GPS broadcast over the fleet's internal mesh, ~1 Hz</td><td class="note">The coordinator becomes a server process; the tick loop shown on the Live simulation tab is otherwise unchanged.</td></tr>
           <tr><td class="nm">Public condition reports</td><td>localStorage, this browser only</td><td>An in-app "traffic tip" affordance (rider app or a driver-facing partner app), moderated ingestion</td><td class="note">Same decay-weighted demand bonus; the moderation queue is the only new component the real version needs.</td></tr>
         </tbody>
       </table>
@@ -1705,7 +1891,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Success metrics</h2>
-      <span class="code">Sec 06.4 · Measurement</span>
+      <span class="code">Measurement</span>
     </div>
     <div class="stats">
       <div class="stat"><div class="stat-v" style="color:var(--ink)">Deadhead ratio</div><div class="stat-l">Primary · fleet</div><div class="stat-d">Unoccupied miles ÷ total miles. The single number the staging model is accountable for.</div></div>
@@ -1722,7 +1908,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Field intel log</h2>
-      <span class="code">Sec 06.5 · Human loop</span>
+      <span class="code">Human loop</span>
     </div>
     <div class="prose" style="margin-bottom:20px">
       <p>The rules encode what a driver knows. The log is how the fleet keeps learning things no sensor will report: that a specific curb is blocked every Tuesday morning, that a construction detour has moved, that a venue changed its egress route. Ops staff and field technicians enter observations against a corridor and a rule, and those entries feed threshold tuning. Where a pattern holds steady, it becomes a scheduled constraint.</p>
@@ -1756,7 +1942,15 @@ svg text { font-family: var(--f-mono); }
   </div>
 </section>
 
-</div>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div><b>Sixth Sense</b> · a portfolio project by Hana Aly · Austin, TX</div>
+    <div>Vanilla HTML, CSS and JavaScript · no dependencies · dispatch logic covered by <code>test.js</code></div>
+    <div>Independent concept. Not affiliated with or endorsed by Waymo, Uber or the City of Austin.</div>
+  </div>
+</footer>
 
 <script>
 "use strict";
@@ -1851,10 +2045,10 @@ const EVENTS = [
 const CORRIDORS = [
   { name:"Lavaca St (NB) / Guadalupe St (SB)", seg:"Downtown, Cesar Chavez–15th", cls:"One-way pair",
     c:{ volatility:3, pedConflict:5, signalDelay:4, curbDeficit:6, energyIndex:3, turnExposure:3 },
-    note:"Signal-coordinated with good progression, but it carries CapMetro's dedicated 801/803 transit-priority lanes through downtown (see Landscape §02.2). Fine as a through-route outside peak transit hours, wrong as a place to stop. No longer the default; see the Brazos/Colorado pair." },
+    note:"Signal-coordinated with good progression, but it carries CapMetro's dedicated 801/803 transit-priority lanes through downtown (see the corridor overlay on the Context tab). Fine as a through-route outside peak transit hours, wrong as a place to stop. No longer the default; see the Brazos/Colorado pair." },
   { name:"Brazos St (NB) / Colorado St (SB)", seg:"Downtown, 2nd–11th", cls:"One-way pair",
     c:{ volatility:3, pedConflict:3, signalDelay:5, curbDeficit:2, energyIndex:3, turnExposure:2 },
-    note:"The recommended downtown default. Quieter than the Lavaca pair, with noticeably better curb availability, and confirmed in Landscape §02.2 not to compete with CapMetro's dedicated transit lanes the way Lavaca/Guadalupe does." },
+    note:"The recommended downtown default. Quieter than the Lavaca pair, with noticeably better curb availability, and confirmed in the Context tab's corridor overlay not to compete with CapMetro's dedicated transit lanes the way Lavaca/Guadalupe does." },
   { name:"Aldrich St / Mueller Blvd", seg:"Mueller district", cls:"Local arterial",
     c:{ volatility:2, pedConflict:3, signalDelay:3, curbDeficit:1, energyIndex:2, turnExposure:2 },
     note:"Best-performing segment in the set. Modern geometry, generous loading zones, predictable signals, shade." },
@@ -1881,7 +2075,7 @@ const CORRIDORS = [
     note:"Baseline performance is fine; ACL weekends and Trail of Lights make it unusable. Calendar-gate this segment rather than scoring it statically." },
   { name:"E Riverside Dr", seg:"I-35–Pleasant Valley", cls:"Major arterial",
     c:{ volatility:6, pedConflict:5, signalDelay:6, curbDeficit:5, energyIndex:5, turnExposure:5 },
-    note:"Very high residential demand density. Confirmed in Landscape §02.3: this is Project Connect Phase 1's own alignment (Downtown to East Riverside, targeting 2029), the highest re-survey priority in the set, and worth re-scoring entirely once stations open nearby." },
+    note:"Very high residential demand density. Confirmed in the Context tab's Project Connect research: this is Project Connect Phase 1's own alignment (Downtown to East Riverside, targeting 2029), the highest re-survey priority in the set, and worth re-scoring entirely once stations open nearby." },
   { name:"S Congress Ave (SoCo)", seg:"Riverside–Oltorf", cls:"Major arterial",
     c:{ volatility:6, pedConflict:9, signalDelay:6, curbDeficit:8, energyIndex:5, turnExposure:5 },
     note:"Destination, not a through-route. Angled parking, constant backing movements and heavy mid-block crossing. Approach on S 1st, turn in for the last block only." },
@@ -1989,12 +2183,12 @@ const RULES = [
         act:"Charge about 0.02 kWh per stationary minute against every routing decision. This turns delay directly into an energy cost, which is what makes the anticipation rules pay for themselves instead of just improving ETAs.",
         lead:"Continuous", conf:"High", fb:"None. This is a constant, not a detection." }
     ]},
-  { fam:"E", famName:"Transit awareness", famNote:"Added from the Landscape research pass, §02.4. Not present in the original rulebook.",
+  { fam:"E", famName:"Transit awareness", famNote:"Added from the substitution research on the Context tab. Not present in the original rulebook.",
     items:[
       { id:"E-01", name:"Transit-aware dispatch",
         human:"If a bus or train covers this exact trip right now, I'm probably not the fastest or cheapest option, so let the app know.",
         trig:"pickup AND dropoff both within 400m\n  of an 801 / 803 / Rail stop pair\n  AND scheduled departure within rider's stated wait tolerance",
-        act:"No cost penalty on the vehicle's own routing. This is a dispatch-time signal surfaced to the rider-facing app alongside the ride offer, not a constraint on the AV. It's justified by real substitution research (Landscape §02.4): ride-hail displaces transit most where it competes head-on with a frequent line already covering the trip.",
+        act:"No cost penalty on the vehicle's own routing. This is a dispatch-time signal surfaced to the rider-facing app alongside the ride offer, not a constraint on the AV. It's justified by real substitution research (see the Context tab): ride-hail displaces transit most where it competes head-on with a frequent line already covering the trip.",
         lead:"Dispatch-time", conf:"Medium", fb:"Falls back to CapMetro's published static schedule where a live GTFS-RT feed isn't wired in." }
     ]}
 ];
@@ -2098,7 +2292,8 @@ const panes = Array.from(document.querySelectorAll(".pane"));
 tabs.forEach(t => t.addEventListener("click", () => {
   tabs.forEach(x => x.setAttribute("aria-selected", String(x === t)));
   panes.forEach(p => { p.hidden = (p.id !== "pane-" + t.id.slice(4)); });
-  window.scrollTo({ top: 0, behavior: "instant" });
+  const railTop = document.querySelector(".rail").offsetTop;
+  if (window.scrollY > railTop) window.scrollTo({ top: railTop, behavior: "instant" });
 }));
 
 /* ============================================================
@@ -2775,6 +2970,7 @@ function tick() {
     while (n > 0 && pool.length) {
       let bestI = -1, bestT = Infinity;
       pool.forEach((v, i) => {
+        if (availByZone[v.zone] <= targets[v.zone]) return;
         const t = travelMin(v.x, v.y, def.zone.x, def.zone.y);
         if (t < bestT) { bestT = t; bestI = i; }
       });
@@ -2973,7 +3169,11 @@ function initLive() {
   });
 
   document.querySelectorAll("[data-goto]").forEach(el => {
-    el.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(el.dataset.goto).click(); });
+    el.addEventListener("click", ev => {
+      ev.preventDefault();
+      document.getElementById(el.dataset.goto).click();
+      window.scrollTo({ top: document.querySelector(".rail").offsetTop, behavior: "smooth" });
+    });
   });
 
   tick();
@@ -3044,3 +3244,5 @@ new MutationObserver(repaint).observe(document.documentElement, {
 
 boot();
 </script>
+</body>
+</html>
