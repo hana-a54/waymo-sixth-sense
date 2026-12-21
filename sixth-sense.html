@@ -1086,6 +1086,201 @@ pre.code .c { color: #8193ad; font-style: italic; }
 
 svg text { font-family: var(--f-mono); }
 
+/* ---------- plain-language layer ---------- */
+
+.real {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 1px 8px;
+  vertical-align: 2px;
+  margin-left: 8px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+}
+
+.key {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  padding: 18px 20px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
+}
+.key-t { font-weight: 700; font-size: 15px; margin: 0 0 12px; }
+.key-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.key-grid p { margin: 7px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+@media (max-width: 760px) { .key-grid { grid-template-columns: 1fr; } }
+
+.datanote {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+  margin: -10px 0 26px;
+}
+
+.howto { font-size: 15px; color: var(--ink-2); margin: 0 0 6px; max-width: 75ch; }
+.howto b { color: var(--ink); }
+
+.takeaway {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  border-left: 3px solid var(--accent);
+  padding: 2px 0 2px 12px;
+  margin: 16px 0 0;
+  max-width: 80ch;
+}
+.takeaway b { color: var(--ink); }
+
+.example {
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  border-radius: var(--r);
+  padding: 18px 20px;
+}
+.example-t {
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+.example p { font-family: var(--f-prose); font-size: 16.5px; line-height: 1.6; color: var(--ink); margin: 0 0 10px; }
+.example p.example-t { font-family: var(--f-mono); font-size: 10.5px; color: var(--accent); }
+.example p:last-child { margin-bottom: 0; }
+
+.prose ul { padding-left: 20px; margin: 0 0 14px; }
+.prose li { margin-bottom: 8px; }
+.sub-h { font-family: var(--f-ui); font-size: 16px; font-weight: 700; color: var(--ink); margin: 0 0 6px; }
+.prose .sub-h + p { margin-bottom: 22px; }
+
+.factors { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.factor {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  padding: 15px 16px;
+  box-shadow: var(--shadow);
+}
+.factor-w {
+  display: inline-block;
+  font-family: var(--f-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+.factor-w.neg { color: var(--alert); background: var(--alert-soft); }
+.factor-t { font-weight: 700; font-size: 15px; margin-top: 9px; color: var(--ink); }
+.factor-d { font-size: 13.5px; color: var(--ink-2); margin-top: 4px; line-height: 1.5; }
+
+.verdicts { list-style: none; padding: 0 !important; margin: 0 0 16px !important; }
+.verdicts li { display: grid; grid-template-columns: 112px 1fr; gap: 10px; align-items: baseline; font-family: var(--f-ui); font-size: 14.5px; margin-bottom: 10px; }
+.verdicts .pill { justify-self: start; }
+
+.steps { list-style: none; counter-reset: step; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.steps li {
+  counter-increment: step;
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  padding: 16px 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--ink-2);
+  box-shadow: var(--shadow);
+}
+.steps li::before {
+  content: counter(step);
+  display: inline-grid;
+  place-items: center;
+  width: 24px; height: 24px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--surface);
+  font-family: var(--f-mono);
+  font-size: 12px;
+  font-weight: 700;
+  margin-right: 9px;
+}
+.steps b { color: var(--ink); }
+
+details.deep {
+  background: var(--surface);
+  border: 1px solid var(--hair);
+  border-radius: var(--r);
+  margin-top: 18px;
+  box-shadow: var(--shadow);
+}
+details.deep > summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 13px 18px;
+  font-family: var(--f-ui);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+details.deep > summary::-webkit-details-marker { display: none; }
+details.deep > summary::before {
+  content: "+";
+  display: inline-grid;
+  place-items: center;
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--f-mono);
+  font-size: 13px;
+  flex: none;
+}
+details.deep[open] > summary::before { content: "−"; }
+details.deep > summary::after {
+  content: "How it works";
+  margin-left: auto;
+  font-family: var(--f-mono);
+  font-size: 9.5px;
+  font-weight: 500;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.deep-body { padding: 4px 18px 18px; border-top: 1px solid var(--hair); }
+.deep-body > p, .deep-body li { font-size: 14.5px; line-height: 1.6; color: var(--ink-2); }
+.deep-body ul { padding-left: 20px; }
+.deep-body pre.code { margin: 12px 0; }
+.prose details.deep { font-family: var(--f-ui); }
+
+.glossary { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4px 26px; margin: 12px 0 0; }
+.glossary div { padding: 9px 0; border-bottom: 1px solid var(--hair); }
+.glossary dt { font-weight: 700; font-size: 14px; color: var(--ink); }
+.glossary dd { margin: 3px 0 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.5; }
+
+.rule-more { margin-top: 12px; }
+.rule-more > summary {
+  cursor: pointer;
+  font-family: var(--f-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .06em;
+  color: var(--accent);
+}
+.rule-more[open] > summary { margin-bottom: 2px; }
+
 /* ---------- footer ---------- */
 
 .site-foot {
@@ -1112,7 +1307,7 @@ svg text { font-family: var(--f-mono); }
     <div>
       <p class="hero-kicker">Portfolio project · Austin, TX</p>
       <h1>Sixth <em>Sense</em></h1>
-      <p class="hero-sub">Anticipatory routing, corridor scoring and live fleet coordination for autonomous ride-hail in Austin.</p>
+      <p class="hero-sub">Teaching a self-driving ride-hail fleet in Austin to spot traffic early, choose better streets, and wait in smarter places.</p>
       <div class="hero-intro">
         <p>I started this project because I wanted to explore how an autonomous vehicle fleet could make better routing decisions by balancing travel time against what it actually costs to operate the car. I wanted to build something practical that goes beyond displaying data: a scoring system that evaluates Austin's streets and waiting spots, and then uses those scores to pick the more efficient option.</p>
         <p>Everything on this page is computed live in your browser. The method comes first, then the results, and the part I'd start with is the fleet simulation.</p>
@@ -1126,14 +1321,14 @@ svg text { font-family: var(--f-mono); }
     <aside class="glance" aria-label="Project at a glance">
       <p class="glance-t">At a glance</p>
       <dl>
-        <div><dt>Service area</dt><dd>Austin, TX core</dd></div>
-        <div><dt>Platform</dt><dd>Uber-dispatched AV</dd></div>
-        <div><dt>Vehicle</dt><dd>Jaguar I-PACE BEV</dd></div>
-        <div><dt>Layer</dt><dd>Advisory, non-safety</dd></div>
-        <div><dt>Scored</dt><dd>16 corridors · 15 zones</dd></div>
-        <div><dt>Simulated</dt><dd>48 vehicles · 1.5 s tick</dd></div>
-        <div><dt>Rules</dt><dd>15 across 5 families</dd></div>
-        <div><dt>Revision</dt><dd>C · Dec 2026</dd></div>
+        <div><dt>Service area</dt><dd>Central Austin</dd></div>
+        <div><dt>Booked through</dt><dd>The Uber app</dd></div>
+        <div><dt>Vehicle</dt><dd>Jaguar I-PACE (electric)</dd></div>
+        <div><dt>Role</dt><dd>Suggests, never steers</dd></div>
+        <div><dt>Scored</dt><dd>16 streets · 15 spots</dd></div>
+        <div><dt>Simulated</dt><dd>48 cars, every 1.5 s</dd></div>
+        <div><dt>Rules</dt><dd>16, in 5 groups</dd></div>
+        <div><dt>Revision</dt><dd>D · Dec 2026</dd></div>
       </dl>
     </aside>
   </div>
@@ -1162,202 +1357,240 @@ svg text { font-family: var(--f-mono); }
 
   <div class="pane-head">
     <p class="kicker">01 · Overview</p>
-    <h2>The problem: fleets react to traffic instead of anticipating it</h2>
+    <h2>The problem: self-driving cars find out about traffic too late</h2>
   </div>
 
-  <p class="lede">A human driver reads the road two blocks ahead. They see the queue building on the street they were about to turn onto, so they keep going straight and take the next right instead. No map told them to do that. <strong>Sixth Sense is the layer that gives an autonomous fleet that same instinct,</strong> then spends it on arriving sooner, picking up cleaner, and burning fewer kilowatt-hours.</p>
+  <p class="lede">Picture a driver heading east on 5th Street downtown, planning to turn right onto Brazos. Two blocks ahead, they can see the cars on Brazos backing up. So they skip that turn, go one more block, and turn there instead. No app told them to. They just saw it coming.</p>
+
+  <div class="prose" style="margin-bottom:30px">
+    <p>A self-driving car can see that same line of cars with its own cameras. But today it plans its route from a traffic map, and the map doesn't know about the backup yet.</p>
+    <p><strong>Sixth Sense is my design for closing that gap.</strong> It uses what the car already sees to make better choices about three things: which street to take, where to wait between rides, and how to save battery.</p>
+  </div>
+
+  <div class="key" aria-label="How to read the labels on this site">
+    <p class="key-t">How to tell what's real on this site</p>
+    <div class="key-grid">
+      <div><span class="modeled" style="margin-left:0">Modeled</span><p>My own assumptions and simulation. These are reasoned estimates, not measurements from real vehicles.</p></div>
+      <div><span class="sourced" style="margin-left:0">Sourced</span><p>Public data and published research, all linked at the bottom of the Context tab.</p></div>
+      <div><span class="real" style="margin-left:0">Real Austin</span><p>Actual streets, neighborhoods, venues and transit lines. The maps are simplified, but the places are real.</p></div>
+    </div>
+  </div>
 
   <div class="stats">
     <div class="stat">
       <div class="stat-v">90–180<small>s</small></div>
-      <div class="stat-l">Perception lead</div>
-      <div class="stat-d">Median head start of onboard queue detection over crowd-sourced map traffic.</div>
+      <div class="stat-l">Earlier warning</div>
+      <div class="stat-d">How much sooner the car's own cameras can spot a growing backup than a crowd-sourced traffic map. <span class="modeled" style="margin-left:0">Modeled</span></div>
     </div>
     <div class="stat">
       <div class="stat-v">30–35<small>mph</small></div>
-      <div class="stat-l">Energy optimum</div>
-      <div class="stat-d">Where an I-PACE with a live sensor stack is cheapest per mile. It's not the freeway.</div>
+      <div class="stat-l">Most efficient speed</div>
+      <div class="stat-d">Where this electric car uses the least battery per mile. Not the highway, and not stop-and-go. <span class="modeled" style="margin-left:0">Modeled</span></div>
     </div>
     <div class="stat">
-      <div class="stat-v">15</div>
-      <div class="stat-l">Codified rules</div>
-      <div class="stat-d">Each with a measurable trigger, a threshold, an action and a sensor-degraded fallback.</div>
+      <div class="stat-v">16</div>
+      <div class="stat-l">Driving rules</div>
+      <div class="stat-d">Each one starts as something a good driver would do and ends as a rule a computer can check.</div>
     </div>
     <div class="stat">
       <div class="stat-v">~39<small>%</small></div>
-      <div class="stat-l">Gridlock penalty</div>
-      <div class="stat-d">Extra energy per mile at 10 mph vs. the optimum, driven by time-based loads.</div>
+      <div class="stat-l">Cost of a traffic jam</div>
+      <div class="stat-d">Extra battery used per mile at 10 mph, compared to the most efficient speed. <span class="modeled" style="margin-left:0">Modeled</span></div>
     </div>
   </div>
 
   <nav class="path" aria-label="How to read this project">
     <a class="path-step" href="#" data-goto="tab-brief">
       <div class="path-n">01 · Problem</div>
-      <div class="path-t">Why reactive routing falls short</div>
+      <div class="path-t">Why traffic maps fall behind</div>
       <div class="path-d">The gap between what a car's sensors see and what the map knows. You're here.</div>
     </a>
     <a class="path-step" href="#" data-goto="tab-landscape">
       <div class="path-n">02–04 · Method</div>
       <div class="path-t">Context, demand and rules</div>
-      <div class="path-d">Austin's transit system, a demand model by zone and hour, and 15 routing rules.</div>
+      <div class="path-d">Austin's transit system, where riders are by hour, and 16 driving rules.</div>
     </a>
     <a class="path-step" href="#" data-goto="tab-corridors">
       <div class="path-n">05–06 · Results</div>
-      <div class="path-t">Route and staging scores</div>
-      <div class="path-d">16 corridors scored on a six-factor index, and every waiting spot ranked.</div>
+      <div class="path-t">Which streets, which spots</div>
+      <div class="path-d">16 streets scored on six factors, and 15 waiting spots ranked.</div>
     </a>
     <a class="path-step feature" href="#" data-goto="tab-live">
       <div class="path-n">07 · Simulation</div>
       <div class="path-t">Watch the fleet coordinate</div>
-      <div class="path-d">48 simulated vehicles repositioning to cover demand in real time.</div>
+      <div class="path-d">48 simulated cars moving to cover demand in real time.</div>
     </a>
   </nav>
 
   <div class="block">
     <div class="sec-head">
-      <h2>The gap this closes</h2>
-      <span class="code">Thesis</span>
+      <h2>Why traffic maps are always a step behind</h2>
     </div>
     <div class="split">
       <div class="prose">
-        <p>Routing engines are <strong>reactive by design</strong>. Crowd-sourced traffic needs enough probe vehicles to slow down, report in, and clear a confidence threshold before a link turns red on the map. On an arterial with thin probe coverage, that takes minutes. By the time the map knows, the vehicle is already committed to the turn pocket.</p>
-        <p>An autonomous vehicle already carries the sensors that would have told it earlier. The lidar returns and camera frames that keep the car in its lane <strong>also show the queue</strong>: how long it is, how fast it's growing, whether it's actually moving. That signal shows up locally, in seconds rather than minutes. It just isn't being used for routing yet.</p>
-        <p>Sixth Sense reads those same streams for <em>operational</em> intent instead of control intent, and turns them into three decisions: which link to take, where to wait, and when moving is worth the energy it costs.</p>
+        <p>Traffic maps learn about congestion from phones and cars driving through an area. When enough of them slow down, the map turns the road red. On a busy highway that happens quickly. On a side street with fewer drivers, it can take a few minutes.</p>
+        <p>By then, a car following the map has often already committed to the turn.</p>
+        <p>A self-driving car doesn't have to wait for the map. Its cameras and lidar (laser sensors that measure distance) are already watching the road so it can drive safely. <strong>Those same sensors can see a line of cars getting longer.</strong> That information just isn't being used for route planning yet.</p>
+        <p>Sixth Sense uses it for three decisions: <strong>which street to take, where to wait between rides, and when a detour is worth the battery it costs.</strong></p>
       </div>
       <div class="panel">
-        <p class="panel-t">Detection latency by source <span class="modeled">Modeled</span></p>
+        <p class="panel-t">How long until each source notices a backup <span class="modeled">Modeled</span></p>
         <div id="chart-lead"></div>
-        <p class="fn">Ranges are modeled from typical probe-penetration and signal-cycle assumptions, not measured fleet telemetry. Directionally reliable; absolute values require validation against real logs.</p>
+        <p class="takeaway"><b>What to notice:</b> the car's own cameras (green) catch a growing backup in under a minute. A crowd-sourced traffic map (orange) can take 2.5 to 7 minutes. That gap is the opportunity this whole project is built on.</p>
+        <p class="fn">These ranges are my estimates based on how traffic maps and traffic signals typically work, not measurements from real vehicles.</p>
       </div>
     </div>
   </div>
 
   <div class="block">
     <div class="sec-head">
-      <h2>Three levers</h2>
-      <span class="code">Scope</span>
+      <h2>Three things Sixth Sense does</h2>
     </div>
     <div class="flow">
       <div class="flow-step hi">
-        <div class="flow-k">Lever 1</div>
-        <div class="flow-t">Anticipate</div>
-        <div class="flow-d">Bias the route cost before congestion is visible to the map. Families A and B of the rulebook.</div>
+        <div class="flow-k">1 · Anticipate</div>
+        <div class="flow-t">See traffic coming</div>
+        <div class="flow-d">Steer away from a backup before the map knows about it. Rule groups A and B.</div>
       </div>
       <div class="flow-step hi">
-        <div class="flow-k">Lever 2</div>
-        <div class="flow-t">Position</div>
-        <div class="flow-d">Wait where the next ride will be, on a curb that actually works. Family C plus the staging model.</div>
+        <div class="flow-k">2 · Position</div>
+        <div class="flow-t">Wait in the right place</div>
+        <div class="flow-d">Park where the next rider is likely to be, at a curb where pickup is easy. Rule group C and the Staging tab.</div>
       </div>
       <div class="flow-step hi">
-        <div class="flow-k">Lever 3</div>
-        <div class="flow-t">Conserve</div>
-        <div class="flow-d">Treat time as an energy cost, not just a service cost. Family D and the speed-band model.</div>
+        <div class="flow-k">3 · Conserve</div>
+        <div class="flow-t">Save battery</div>
+        <div class="flow-d">Treat time stuck in traffic as a real energy cost. Rule group D and the chart below.</div>
       </div>
     </div>
 
     <div class="callout">
-      <h4>One correction worth making up front</h4>
-      <p>The original brief asked about conserving gas. Waymo's Austin fleet is the <strong>all-electric Jaguar I-PACE</strong>, and that changes more than the units. Regenerative braking recovers roughly two-thirds of the energy a stop would otherwise waste, so stop-and-go traffic is actually <em>less</em> punishing for this fleet than for a gas car. Aerodynamic drag scales with the square of speed, though, so freeway running is <em>more</em> punishing.</p>
-      <p>There's also a third cost a passenger car doesn't have. <strong>The sensor and compute stack draws roughly 1.2 kW whenever the vehicle is awake,</strong> plus 0.5 to 3.5 kW of climate load in an Austin summer. That draw gets billed per <em>second</em>, not per mile. A vehicle creeping along at 10 mph pays for it over six minutes to cover one mile; at 35 mph it pays for under two. So time in traffic is a direct energy cost even when the motor is barely working. That's why the optimum speed sits on a moving arterial, not on the freeway and not in the crawl.</p>
+      <h4>Why an electric car changes the math</h4>
+      <p>The question I started with was about saving gas. But Waymo's Austin fleet is the all-electric Jaguar I-PACE, and that changes the answer in three ways.</p>
+      <p><strong>Stop-and-go traffic hurts an electric car less than a gas car.</strong> When it brakes, it recovers about two-thirds of that energy back into the battery. This is called regenerative braking.</p>
+      <p><strong>Highway speed hurts it more.</strong> Wind resistance grows with the square of speed, so going twice as fast takes about four times the push.</p>
+      <p><strong>There's also a cost a normal car doesn't have.</strong> The self-driving computer and sensors draw about 1.2 kW the whole time the car is on, plus 0.5 to 3.5 kW for air conditioning in an Austin summer. That cost adds up per second, not per mile. At 10 mph the car spends six minutes covering one mile. At 35 mph it spends under two. So sitting in traffic drains the battery even when the motor is barely working.</p>
     </div>
 
     <div class="split">
       <div class="panel">
-        <p class="panel-t">Energy per mile vs. average speed: I-PACE with live AV stack <span class="modeled">Modeled</span></p>
+        <p class="panel-t">Battery used per mile at different speeds <span class="modeled">Modeled</span></p>
         <div id="chart-energy"></div>
+        <p class="takeaway"><b>What to notice:</b> the green "Total" line is lowest around 30 to 35 mph. Below that, the always-on computer and A/C (orange, dashed) dominate. Above it, wind resistance (blue) takes over. The left axis is kWh per mile: how much battery each mile uses.</p>
       </div>
       <div class="prose">
-        <p><strong>The curve makes the case on its own.</strong> Propulsion alone drops to a floor and then climbs with drag. Overhead, compute plus climate combined, behaves like a hyperbola: huge at low speed, almost nothing at freeway speed. Add them together and you get a shallow bowl with its floor around <strong>30 to 35 mph</strong>.</p>
-        <p>In practice, a signal-coordinated Austin arterial held at 35 beats both the I-35 run at 65 and the downtown crawl at 12. The fleet's cheapest mile is the one that keeps moving at a moderate, predictable speed. That's exactly the mile the anticipation rules are trying to protect.</p>
-        <p>It also means <strong>idling to wait is never free.</strong> A vehicle staged on a curb with the stack awake burns about 0.02 kWh a minute and covers no distance at all. That number is the reason Rule C-01 exists.</p>
+        <p><strong>In Austin terms:</strong> a well-timed main road at a steady 35 mph is cheaper per mile than both running I-35 at 65 and crawling downtown at 12.</p>
+        <p>That's exactly the kind of mile the driving rules try to protect: moving, moderate, and predictable.</p>
+        <p><strong>Waiting isn't free either.</strong> A parked car with its computer on uses about 0.02 kWh every minute while going nowhere. That's why Rule C-01 tells cars to park and wait instead of circling the block.</p>
+        <details class="deep">
+          <summary>How this chart is calculated</summary>
+          <div class="deep-body">
+            <p>The chart adds two costs together for every speed from 10 to 75 mph:</p>
+            <pre class="code">propulsion(v) = 0.265 + 0.000042 × v²   <span class="c">kWh per mile</span>
+overhead(v)   = 2.8 ÷ v                  <span class="c">kWh per mile</span>
+total(v)      = propulsion(v) + overhead(v)</pre>
+            <ul>
+              <li><b>Propulsion</b> is the energy to move the car. The v² term is wind resistance, which is why it climbs at high speed.</li>
+              <li><b>Overhead</b> assumes a steady 2.8 kW draw for the computer, sensors and climate control combined. Dividing by speed turns "per hour" into "per mile," so the slower you go, the more overhead each mile carries.</li>
+              <li>The marked optimum is the speed with the lowest total, found by checking every 2.5 mph.</li>
+            </ul>
+          </div>
+        </details>
       </div>
     </div>
   </div>
 
   <div class="block">
     <div class="sec-head">
-      <h2>What this is, and what it is not</h2>
-      <span class="code">Boundaries</span>
+      <h2>What Sixth Sense controls, and what it doesn't</h2>
     </div>
     <div class="callout pine">
-      <h4>Advisory layer, explicitly outside the safety case</h4>
-      <p>Sixth Sense <strong>biases route and dispatch cost. It does not command the vehicle.</strong> Every output is a weight handed to the planner, and the planner stays free to ignore it. No rule here can cause or prevent a maneuver. The safety-critical driving stack (perception, prediction, planning, the fallback behaviors) is untouched and stays in charge.</p>
-      <p>That line is drawn on purpose. A routing heuristic that can override a planner decision would inherit the planner's entire validation burden. Keeping this layer advisory means a bad threshold produces a slightly worse route, never an unsafe one, and lets the rules get tuned on real operational data at operational speed.</p>
+      <h4>It only makes suggestions. The car's safety system stays in charge.</h4>
+      <p>Sixth Sense never steers, brakes, or tells the car what to do. It only makes some routes look more or less "expensive" to the car's route planner, and the planner is free to ignore the suggestion.</p>
+      <p>I drew that line on purpose. If a suggestion is wrong, the worst case is a slightly slower trip, never an unsafe one. It also means the rules can be tested and tuned with real trip data without touching the safety-critical driving software.</p>
     </div>
-    <p class="fn"><b>Where the numbers come from.</b> Every figure on this page marked <span class="modeled">Modeled</span> is generated from the assumptions stated in this document, not from Waymo, Uber, or City of Austin telemetry. None of that data is public at this level of detail. Street-level characteristics, service-area geography, and event constraints reflect real Austin conditions. The models are built so real data can replace the synthetic inputs without changing the underlying logic, and the Integration tab names the exact fields that would get swapped.</p>
+    <p class="fn"><b>Where the numbers come from.</b> Anything marked <span class="modeled">Modeled</span> comes from the assumptions stated on this site, not from Waymo, Uber, or City of Austin data. That data isn't public at this level of detail. Streets, neighborhoods, and event constraints reflect real Austin conditions. Everything is built so real data could replace my estimates without changing the logic, and the Integration tab lists exactly which inputs would be swapped.</p>
   </div>
 </section>
 
-<!-- ============================ 02 LANDSCAPE ============================ -->
+<!-- ============================ 02 CONTEXT ============================ -->
 <section class="pane" id="pane-landscape" role="tabpanel" aria-labelledby="tab-landscape" hidden>
 
   <div class="pane-head">
     <p class="kicker">02 · Method · Context</p>
-    <h2>Austin's transit system, and what the research says</h2>
+    <h2>Austin already has a transit system. Here's how this project fits in.</h2>
   </div>
+  <p class="datanote"><span class="sourced" style="margin-left:0">Sourced</span> Everything on this tab comes from public data and published research, linked at the bottom.</p>
 
-  <p class="lede">Austin has been working on this problem since 1985. Any model of where Waymos should go has to account for the system already on the street, the rail line already under construction, and a growing body of research on what actually happens when a private AV fleet moves into a transit city. This section is built entirely from public sources: CapMetro's own service data, Austin's adopted mobility plan, and peer-reviewed and CPUC-filed research on ride-hail and robotaxi effects. <span class="sourced">Sourced</span></p>
+  <p class="lede">Before deciding where self-driving cars should go, I wanted to understand what's already on Austin's streets: the city's bus and train system (Capital Metro, or CapMetro), a light rail line under construction, and research on what happens when ride-hail services move into a city with public transit.</p>
 
   <div class="block">
     <div class="sec-head">
-      <h2>The system already here</h2>
+      <h2>The transit system already here</h2>
       <span class="code">Capital Metro at a glance</span>
     </div>
     <div class="stats">
-      <div class="stat"><div class="stat-v">72,400</div><div class="stat-l">Weekday bus riders</div><div class="stat-d">CapMetro Bus, Q1 2026. About 35× the "hundreds" of vehicles Waymo has said its Austin fleet will grow to.</div></div>
-      <div class="stat"><div class="stat-v">24.7M</div><div class="stat-l">Annual ridership, 2025</div><div class="stat-d">Bus (24.1M) plus Red Line rail (0.62M). The system Sixth Sense has to coexist with, not replace.</div></div>
-      <div class="stat"><div class="stat-v">2</div><div class="stat-l">MetroRapid BRT lines</div><div class="stat-d">Route 801 (N Lamar–Guadalupe–S Congress) and 803 (Burnet–S Lamar), each running since 2014 with dedicated downtown transit-priority lanes.</div></div>
-      <div class="stat"><div class="stat-v">59<small>%</small></div><div class="stat-l">Drive-alone commute share</div><div class="stat-d">Down from 74% at the 2019 baseline. Austin's Strategic Mobility Plan targets 50% by 2039, and that's the yardstick any private mobility service in this city gets measured against.</div></div>
+      <div class="stat"><div class="stat-v">72,400</div><div class="stat-l">Weekday bus riders</div><div class="stat-d">CapMetro buses, Q1 2026. About 35 times the "hundreds" of cars Waymo has said its Austin fleet will grow to.</div></div>
+      <div class="stat"><div class="stat-v">24.7M</div><div class="stat-l">Rides in 2025</div><div class="stat-d">Buses (24.1M) plus the Red Line train (0.62M). This is the system Sixth Sense has to work alongside, not replace.</div></div>
+      <div class="stat"><div class="stat-v">2</div><div class="stat-l">Rapid bus lines</div><div class="stat-d">Routes 801 and 803 (MetroRapid), running since 2014, with lanes reserved for buses downtown.</div></div>
+      <div class="stat"><div class="stat-v">59<small>%</small></div><div class="stat-l">Drive to work alone</div><div class="stat-d">Down from 74% in 2019. The city's goal is 50% by 2039, so any new ride service here gets measured against that target.</div></div>
     </div>
-    <p class="fn">801 connects Tech Ridge to Southpark Meadows via UT and Downtown; 803 connects The Domain to Westgate the same way. Both use the Guadalupe/Lavaca couplet through downtown, where 1.25 miles of lane are reserved for transit priority.</p>
+    <p class="fn">Route 801 runs from Tech Ridge to Southpark Meadows through UT and downtown. Route 803 runs from The Domain to Westgate the same way. Both use Guadalupe and Lavaca through downtown, where 1.25 miles of lanes are reserved for buses.</p>
   </div>
 
   <div class="block">
     <div class="sec-head">
-      <h2>Where our own model already agreed, and where it didn't</h2>
-      <span class="code">Corridor overlay</span>
+      <h2>Checking my street scores against Austin's busiest bus line</h2>
+      <span class="code">Where my model agreed, and where it was wrong</span>
     </div>
     <div class="split">
       <div class="prose">
-        <p>We overlaid Route 801's actual path against the Route scores tab, which was built independently and earlier for reasons that had nothing to do with transit policy: volatility, pedestrian conflict, curb access. <strong>Three of that route's segments were already scored AVOID</strong>: North Lamar, Guadalupe/The Drag, and South Congress. A model tuned to keep an AV off unpredictable, pedestrian-heavy streets landed, without being told to, on almost the exact spine Austin's busiest bus rapid transit line runs.</p>
-        <p>The overlay also turned up a real conflict, not just a coincidence. The Route scores tab's <strong>downtown default was the Lavaca/Guadalupe pair,</strong> the same streets that carry 801 and 803's dedicated transit-priority lanes through downtown. Recommending that pair as the default through-route put Sixth Sense's own logic in direct competition with the exact lanes the city built to keep buses out of car traffic.</p>
-        <p><strong>Fixed as of this revision</strong> <span class="fix-tag">Applied</span>. The downtown default now points to the Brazos/Colorado pair one block over, which the Route scores tab had already scored higher on curb availability for unrelated reasons. Lavaca/Guadalupe drops from an unconditional default to a conditional one: fine as through-traffic outside peak transit-priority hours, wrong as a place to stop and pick someone up.</p>
+        <p>I compared Route 801's path to my own street scores from the Route scores tab. I had built those scores earlier for unrelated reasons: unpredictable traffic, pedestrians, and curb space.</p>
+        <p><strong>Three of the route's streets were already marked AVOID:</strong> North Lamar, Guadalupe (The Drag), and South Congress. Without being told anything about buses, my model was already steering cars off nearly the same streets the busiest bus line uses.</p>
+        <p><strong>The comparison also caught a real mistake.</strong> My original downtown default was the Lavaca/Guadalupe pair. Those are the exact streets with lanes reserved for the 801 and 803 buses, so my model was sending cars into the lanes the city built to keep buses out of car traffic.</p>
+        <p><strong>Fixed</strong> <span class="fix-tag">Applied</span> The downtown default is now the Brazos/Colorado pair, one block over, which already scored better on curb space. Lavaca/Guadalupe is now "conditional": fine to drive through outside bus rush hours, but not a place to stop for pickups.</p>
       </div>
       <div class="panel">
-        <p class="panel-t">Route 801's spine vs. this project's corridor scores</p>
+        <p class="panel-t">Route 801's path vs. my street scores</p>
         <div id="diagram-801"></div>
+        <p class="takeaway"><b>What to notice:</b> the red stops are streets my model had already marked AVOID on its own. The amber stop is the downtown default I changed after making this comparison.</p>
       </div>
     </div>
   </div>
 
   <div class="block">
     <div class="sec-head">
-      <h2>What's coming: Project Connect</h2>
-      <span class="code">2029 horizon</span>
+      <h2>What's coming: light rail by 2029</h2>
+      <span class="code">Project Connect</span>
     </div>
     <div class="prose">
-      <p>Austin voters approved Project Connect in 2020. Phase 1 light rail (9.8 miles, 15 stops, running from 38th Street down through Downtown to East Riverside) is under construction now, alongside the future Orange Line (North Lamar to Stassney Lane) and Blue Line (Downtown to the airport). Both are targeting revenue service as early as 2029.</p>
-      <p>Two places this changes the model directly. <strong>East Riverside</strong> was already flagged in the Route scores tab as the highest re-survey priority in the set, because "light-rail construction is actively changing lane geometry." It turns out that note describes Phase 1's own alignment. It was written from street-level reasoning first, and this research pass later confirmed it names a real, dated project. <strong>ABIA Airport staging (SN-12)</strong> is currently justified by a long but predictable deadhead from the core, and it gets a real competitor once the Blue Line opens. A rider choosing between a $2.50 rail fare and an Uber-dispatched Waymo for a downtown-to-airport trip is making a genuinely different decision than the one the current staging model assumes.</p>
+      <p>Austin voters approved Project Connect in 2020. The first light rail line (9.8 miles and 15 stops, from 38th Street through downtown to East Riverside) is under construction now. Two more lines are planned: the Orange Line (North Lamar to Stassney Lane) and the Blue Line (downtown to the airport). Both could open as early as 2029.</p>
+      <p>This changes two parts of my model:</p>
+      <ul>
+        <li><strong>East Riverside.</strong> My street scores already flagged it as the street most in need of re-checking, because construction kept changing its lanes. That construction turned out to be this light rail line. I caught it from street-level reasoning first, and this research confirmed it.</li>
+        <li><strong>The airport waiting spot (SN-12).</strong> Right now, keeping cars at the airport makes sense because the drive back downtown is long but predictable. Once a $2.50 train runs from downtown to the airport, many riders will make a different choice, and that spot will need to be re-evaluated.</li>
+      </ul>
     </div>
   </div>
 
   <div class="block">
     <div class="sec-head">
-      <h2>Does ride-hail help or hurt transit? It depends.</h2>
-      <span class="code">Substitution research</span>
+      <h2>Does ride-hail help or hurt public transit? It depends on the trip.</h2>
     </div>
     <div class="split">
       <div class="prose">
-        <p>The research doesn't agree with itself, and that disagreement is actually the useful part. A University of Kentucky study found that ride-hail entry cuts rail ridership about 1.3% a year and bus ridership about 1.7%. UC Davis found that more than half of ride-hail trips replace a more sustainable mode, with transit the single most common one displaced. Other work finds the opposite: Uber as a net complement for the average transit agency, lifting ridership roughly 5% after two years, with bus benefiting more than rail.</p>
-        <p>Here's the pattern that reconciles both findings. Substitution shows up on trips that compete directly with a frequent line during its service hours. Complementarity shows up on trips transit doesn't cover well: after last call, before the first bus, or from a stop that's a 12-minute walk from anywhere. <strong>That's the split this project should actually run on,</strong> not a blanket stance in either direction.</p>
+        <p>The research disagrees with itself, and that turned out to be the useful part.</p>
+        <p><strong>Some studies find ride-hail pulls people off transit.</strong> A University of Kentucky study found ride-hail cut rail ridership about 1.3% a year and bus ridership about 1.7%. UC Davis found more than half of ride-hail trips replace a greener option, most often transit.</p>
+        <p><strong>Others find the opposite.</strong> One study found Uber raised the average transit agency's ridership about 5% after two years, with buses benefiting more than trains.</p>
+        <p><strong>How both can be true:</strong> ride-hail competes with transit when a frequent bus covers the same trip at the same time. It helps transit when the bus doesn't run, like after midnight, before the first bus, or from a stop that's a 12-minute walk away. That's the line this project follows, instead of taking one side.</p>
       </div>
       <div class="panel">
-        <p class="panel-t">A fifth rule family, added from this research</p>
-        <p style="font-size:13.5px;color:var(--ink-2);line-height:1.55;margin:0 0 10px">Families A through D predate this research pass. The substitution evidence above justified adding a new one, now live in the Rulebook as <strong>Family E · Transit awareness</strong>:</p>
-        <div style="border:1px solid var(--hair);border-radius:var(--r);padding:13px 14px;background:var(--surface)">
-          <div style="font-family:var(--f-mono);font-size:10px;color:var(--accent);font-weight:700;letter-spacing:.06em">E-01 · TRANSIT-AWARE DISPATCH <span class="fix-tag">Added</span></div>
-          <p style="font-size:13px;color:var(--ink);margin:8px 0 0;line-height:1.5"><em>"If a frequent bus or train covers this exact trip right now, I'm probably not the fastest or cheapest option, so let the app know."</em></p>
-          <p style="font-size:12px;color:var(--ink-3);margin:8px 0 0;line-height:1.5">Trigger: pickup and dropoff both within 400m of an 801/803/Rail stop pair, with a scheduled departure inside the rider's stated wait tolerance. Action: no cost penalty. This is a dispatch-time signal to the rider-facing app, not a routing constraint on the vehicle.</p>
+        <p class="panel-t">A rule I added because of this research</p>
+        <p style="font-size:14px;color:var(--ink-2);line-height:1.55;margin:0 0 12px">The first four rule groups came before this research. These findings led me to add a fifth, now in the Rulebook as <strong>Group E: Transit awareness</strong>.</p>
+        <div style="border:1px solid var(--hair);border-radius:var(--r-sm);padding:14px 15px;background:var(--ground)">
+          <div style="font-family:var(--f-mono);font-size:10.5px;color:var(--accent);font-weight:700;letter-spacing:.06em">E-01 · TRANSIT-AWARE DISPATCH <span class="fix-tag">Added</span></div>
+          <p style="font-family:var(--f-prose);font-style:italic;font-size:16px;color:var(--ink);margin:8px 0 0;line-height:1.5">"If a frequent bus or train covers this exact trip right now, I'm probably not the fastest or cheapest option, so let the app know."</p>
+          <p style="font-size:13px;color:var(--ink-2);margin:10px 0 0;line-height:1.5"><b style="color:var(--ink)">How it works:</b> if the pickup and drop-off are both within 400 m (about a 5-minute walk) of stops on the 801, 803 or the train, and one leaves within the rider's wait time, the app tells the rider. It doesn't change the car's route. It's just information for the rider.</p>
         </div>
       </div>
     </div>
@@ -1366,12 +1599,14 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>The empty-miles problem</h2>
-      <span class="code">A real tension, not a solved one</span>
+      <span class="code">A real trade-off, not a solved one</span>
     </div>
     <div class="callout">
-      <h4>This project's staging premise has a real cost attached to it</h4>
-      <p>Independent analysis of California robotaxi filings puts Waymo's miles-traveled multiplier (total miles driven per passenger mile delivered) at <strong>1.71</strong>, compared to 1.49 for New York's existing high-volume for-hire fleet. Roughly 44 to 45% of Waymo's California miles carry no passenger at all. NACTO has warned that, left unmanaged, this is exactly how AVs increase citywide VMT and undermine transit even while individual rides feel efficient to the person taking them.</p>
-      <p><strong>Pre-positioning doesn't get a pass here.</strong> The Staging and Live simulation tabs exist to cut rider wait time by moving idle vehicles toward anticipated demand before a trip is even requested, but every one of those repositioning miles is, structurally, the same empty mile this research is describing. Rule C-01 ("never circle, park stationary instead") and the Live Coverage anti-redundancy check ("don't send a second car to a zone that already has one committed") are real mitigations, but they don't make the tradeoff disappear. <code>DEMAND_PER_VEHICLE</code> is the actual dial here. Raise it and the fleet holds a thinner, more reactive posture: fewer deadhead miles, but longer rider waits. Lower it and coverage gets proactive, at a real cost in energy and congestion. A production deployment needs that dial set by a measured VMT budget, not a guess, and it needs to report its own multiplier the way Waymo's regulatory filings already do.</p>
+      <h4>Moving cars around ahead of demand has a real cost</h4>
+      <p>When a self-driving car drives with no passenger, whether it's heading to a pickup or repositioning, those are "empty miles." They add traffic and use energy without moving anyone.</p>
+      <p>An independent analysis of California robotaxi filings found Waymo drives <strong>1.71 total miles for every mile with a passenger</strong>, compared to 1.49 for New York's existing ride-hail fleet. About 44 to 45% of Waymo's California miles had no passenger at all. NACTO, a national group of city transportation officials, has warned that if this isn't managed, robotaxis can add traffic and weaken transit even while each ride feels efficient.</p>
+      <p><strong>My project doesn't get a pass here.</strong> The Staging and Live simulation tabs move empty cars toward expected demand so riders wait less. Every one of those trips is an empty mile. Rule C-01 (park instead of circling) and the simulation's "never send two cars to fill one gap" check help, but they don't make the trade-off go away.</p>
+      <p>The main dial is a setting in the code called <code>DEMAND_PER_VEHICLE</code>. Raise it and the fleet keeps fewer spare cars around: fewer empty miles, but longer waits. Lower it and riders wait less, but the fleet drives more empty miles. In a real deployment, I'd set that dial against a measured empty-mile budget instead of a guess, and report the miles-per-passenger-mile number the way Waymo's own regulatory filings already do.</p>
     </div>
   </div>
 
@@ -1382,12 +1617,12 @@ svg text { font-family: var(--f-mono); }
     </div>
     <div class="split">
       <div class="prose">
-        <p>Northwest and Southwest Austin have bus stops more than a 10-minute walk from where people actually live and work. Lower-income households in the metro travel 10 to 15 miles farther per day than higher-income ones, and a transit trip commonly takes four to five times as long as the same trip by car. That's exactly the gap CapMetro's Equifare discount program and its Equitable Transit-Oriented Development policy exist to close.</p>
-        <p><strong>Here's the complication, honestly:</strong> nothing about Sixth Sense as specified closes that gap on its own. Uber-dispatched Waymo pricing isn't need-based, and a rulebook optimized for operational efficiency and rider satisfaction has no built-in reason to prioritize a transit desert over a high-margin downtown corridor. Left alone, it will do the opposite, because that's where the demand and the fares are.</p>
-        <p>If closing the access gap is a real goal and not just a side effect, it has to be underwritten on purpose: a subsidized first/last-mile fare tied to Equifare eligibility, or a standing coverage floor for NW/SW Austin zones even where <code>DEMAND_PER_VEHICLE</code> alone wouldn't justify one. That's a pricing and policy decision, not something the routing math resolves by itself.</p>
+        <p>In Northwest and Southwest Austin, some homes and jobs are more than a 10-minute walk from a bus stop. Lower-income households in the metro travel 10 to 15 more miles a day than higher-income ones, and a transit trip often takes four to five times as long as the same trip by car. CapMetro's Equifare discount and its Equitable Transit-Oriented Development policy are meant to close that gap.</p>
+        <p><strong>To be honest about it:</strong> nothing in Sixth Sense fixes this on its own. Pricing for Waymo rides through Uber isn't based on need, and a system built for efficiency will naturally send cars where the most rides and fares are. That's downtown, not the areas transit doesn't reach.</p>
+        <p>If closing that gap is a real goal, it has to be built in on purpose. For example: a discounted fare tied to Equifare eligibility, or a guaranteed minimum number of cars in NW and SW Austin even when demand alone wouldn't justify one. That's a pricing and policy decision, not something the routing math solves.</p>
       </div>
       <div class="panel">
-        <p class="panel-t">Competitive landscape</p>
+        <p class="panel-t">How Sixth Sense relates to other ways to get around</p>
         <div class="tblscroll">
           <table class="dt" style="font-size:12.5px">
             <thead><tr><th>Mode</th><th>Best at</th><th class="note">Sixth Sense's stance</th></tr></thead>
@@ -1407,7 +1642,7 @@ svg text { font-family: var(--f-mono); }
   <div class="block">
     <div class="sec-head">
       <h2>Sources</h2>
-      <span class="code">Public sources</span>
+      <span class="code">Public data and research</span>
     </div>
     <ul class="cite-list">
       <li><a href="https://www.capmetro.org/rapid" target="_blank" rel="noopener">Capital Metro: Rapid (801/803 route pages)</a></li>
@@ -1431,70 +1666,185 @@ svg text { font-family: var(--f-mono); }
       <li><a href="https://www.capmetro.org/fare/general-fares-overview/equifare" target="_blank" rel="noopener">Capital Metro: Equifare low-income fare program</a></li>
       <li><a href="https://www.capmetro.org/bikeshare" target="_blank" rel="noopener">Capital Metro: Bikeshare (formerly MetroBike)</a></li>
     </ul>
-    <p class="fn" style="margin-top:14px">Every other tab's <span class="modeled" style="margin-left:0">Modeled</span> badge marks figures generated from this project's own stated assumptions. This tab's <span class="sourced" style="margin-left:0">Sourced</span> badge marks claims traceable to the public sources above, current as of this research pass.</p>
+    <p class="fn" style="margin-top:14px">On every other tab, <span class="modeled" style="margin-left:0">Modeled</span> marks numbers that come from my own assumptions. On this tab, <span class="sourced" style="margin-left:0">Sourced</span> marks claims you can trace to the public sources above, current as of when I did this research.</p>
   </div>
 </section>
 
-<!-- ============================ 03 NETWORK ============================ -->
+<!-- ============================ 03 DEMAND MODEL ============================ -->
 <section class="pane" id="pane-network" role="tabpanel" aria-labelledby="tab-network" hidden>
 
   <div class="pane-head">
     <p class="kicker">03 · Method · Demand model</p>
-    <h2>Where riders are, hour by hour</h2>
+    <h2>Predicting where riders will be, hour by hour</h2>
   </div>
+  <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> My estimates of activity in <span class="real" style="margin-left:0">Real Austin</span> neighborhoods.</p>
 
-  <p class="lede">Demand isn't a heat blob. It's the sum of generators that run on different clocks. An office tower and a bar on Rainey want cars at opposite ends of the day, and a staging plan that ignores which is which will always be two hours late.</p>
+  <p class="lede">Ride demand doesn't stay in one place. Downtown offices create rides on weekday mornings and evenings. Rainey Street bars create rides late at night. A plan that ignores which is which will always have cars in the wrong place.</p>
 
+  <p class="howto"><b>Try it:</b> pick a time of day, then click any neighborhood on the map to see what's driving demand there.</p>
   <div class="controls">
-    <span class="ctl-label">Time block</span>
-    <div class="segbar" id="timebar" role="group" aria-label="Time block"></div>
+    <span class="ctl-label">Time of day</span>
+    <div class="segbar" id="timebar" role="group" aria-label="Time of day"></div>
   </div>
 
   <div class="split">
     <div>
       <div class="mapwrap" id="mapwrap"></div>
       <div class="legend">
-        <span class="legend-item">Demand index
+        <span class="legend-item">Demand score
           <span class="ramp" id="ramp-legend"></span>
           <span style="letter-spacing:0.04em">low → high</span>
         </span>
-        <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Staging node</span>
+        <span class="legend-item"><span class="swatch" style="background:var(--accent)"></span>Waiting spot</span>
         <span class="legend-item"><span class="swatch" style="background:var(--series-1);opacity:.3"></span>Lady Bird Lake</span>
       </div>
-      <p class="fn" style="margin-top:14px"><b>This is schematic, not survey-accurate.</b> Relative positions, the I-35 seam, and the river crossings are correct, but distances are compressed. Travel time between any two points is computed as straight-line distance plus a <b>+3.5 min penalty for crossing I-35</b> and <b>+2.5 min for crossing the river</b>. Those are the two barriers that actually govern cross-town time in Austin.</p>
+      <p class="fn" style="margin-top:14px"><b>This is a simplified map.</b> Neighborhoods, I-35, and the river are in the right places, but distances are compressed. Travel time between two points is the straight-line distance, plus <b>3.5 minutes to cross I-35</b> and <b>2.5 minutes to cross the river</b>. Those two barriers are what really slow down cross-town trips in Austin.</p>
     </div>
     <div class="panel" id="zonepanel">
-      <p class="panel-t">Zone readout</p>
+      <p class="panel-t">Neighborhood details</p>
       <div id="zoneout"></div>
     </div>
   </div>
 
-  <div class="block" style="margin-top:44px">
+  <div class="block" style="margin-top:48px">
     <div class="sec-head">
-      <h2>Demand index by zone and time block</h2>
-      <span class="code">Generator model <span class="modeled">Modeled</span></span>
+      <h2>How the model predicts ride demand</h2>
     </div>
+    <div class="split" style="grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)">
+      <div class="prose">
+        <p>The city is split into 15 neighborhoods. Each one has its own mix of activities that create rides: offices, nightlife, homes, campus, shopping, transit hubs like the airport, and event venues.</p>
+        <p>Each activity has its own daily rhythm. Offices peak at rush hour. Bars peak late at night. Shopping peaks on weekends.</p>
+        <p>The model combines each neighborhood's mix with those rhythms to estimate demand at six times of day. <strong>Every neighborhood gets a score from 0 to 100</strong>, where 100 is the single busiest neighborhood at its busiest time.</p>
+      </div>
+      <div class="example">
+        <p class="example-t">Austin example: Sixth Street at 11 pm</p>
+        <p>Sixth Street scores 10 out of 10 for nightlife, and nightlife runs at full strength late at night. It only scores 2 out of 10 for offices, and offices barely count at that hour anyway.</p>
+        <p>Add it up and Sixth Street scores about <b>70</b> late at night, the highest of any neighborhood at that time. For comparison, the busiest score anywhere (100) is Downtown during the evening rush, when offices, shopping and homes are all active at once.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="sec-head">
+      <h2>Every neighborhood at every time of day</h2>
+      <span class="code"><span class="modeled" style="margin-left:0">Modeled</span></span>
+    </div>
+    <p class="takeaway" style="margin:0 0 16px"><b>How to read it:</b> each row is a neighborhood and each column is a time of day. Darker means more expected ride requests. The number in each cell is the 0 to 100 score, so you never have to rely on color alone.</p>
     <div class="tblscroll">
       <table class="heat" id="heatmap"></table>
     </div>
-    <p class="fn"><b>How it's calculated.</b> Each zone carries an intensity from 0 to 10 for seven generator classes: office, nightlife, residential, campus, retail, transport, event. Each class carries its own demand profile across the six time blocks. Zone demand is the dot product of the two, normalized so the busiest cell on the grid reads 100. Values are printed in every cell so the reading never depends on color alone.</p>
+    <details class="deep">
+      <summary>The math behind the demand score</summary>
+      <div class="deep-body">
+        <p>Each neighborhood has an intensity from 0 to 10 for seven activity types. The code calls these "generators" because they generate trips. Each activity type also has a multiplier for each time of day. For example, offices run at 0.95 in the morning rush and 0.05 late at night.</p>
+        <pre class="code">raw(zone, time)    = Σ  intensity(zone, activity) × multiplier(activity, time)
+                     <span class="c">summed over all 7 activity types</span>
+
+demand(zone, time) = 100 × raw(zone, time) ÷ highest raw value on the grid</pre>
+        <p>In math terms, the first line is a dot product: two lists of numbers multiplied pair by pair and added up. The second line rescales everything so the busiest cell is exactly 100.</p>
+        <p><b>The six times of day:</b> AM peak (weekdays 6:30–9:30), Midday (weekdays 9:30–3:00), PM peak (weekdays 3:00–6:30), Evening (daily 6:30–10 pm), Late (daily 10 pm–2:30 am), and Weekend (Sat–Sun 10 am–6 pm).</p>
+      </div>
+    </details>
   </div>
 </section>
 
-<!-- ============================ 04 CORRIDORS ============================ -->
+<!-- ============================ 04 RULEBOOK ============================ -->
+<section class="pane" id="pane-rulebook" role="tabpanel" aria-labelledby="tab-rulebook" hidden>
+
+  <div class="pane-head">
+    <p class="kicker">04 · Method · Rulebook</p>
+    <h2>16 driving rules, from a driver's instinct to something a computer can check</h2>
+  </div>
+  <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> The thresholds are my starting estimates, based on standard traffic-engineering principles.</p>
+
+  <p class="lede">Every rule starts as something an experienced driver would say out loud, like "that line isn't moving, I'll take the next street." Then I turned it into a specific trigger the car can measure. If a rule can't be turned into something measurable, it doesn't go in the book.</p>
+
+  <div class="split" style="align-items:stretch;margin-bottom:10px">
+    <div class="panel">
+      <p class="panel-t">Rule A-01 in action: the scenario this project started from</p>
+      <div id="diagram-a01"></div>
+      <p class="takeaway"><b>What to notice:</b> the map still shows Brazos as clear (green box, top left), but the car's cameras see 12 cars backed up and growing. Skipping that turn and taking San Jacinto instead saves about 3.5 minutes (214 seconds) and a bit of battery.</p>
+    </div>
+    <div class="prose">
+      <p><strong>Here's the situation.</strong> Our car is heading east on 5th Street and plans to turn right onto Brazos. Over two rounds of the traffic light, its cameras watch the line on Brazos grow from 6 cars to 9 to 12, and the front of the line isn't clearing normally.</p>
+      <p><strong>The map still shows Brazos as clear.</strong> Not enough phones have crawled through it yet to turn it red, and that won't happen for about two more minutes.</p>
+      <p><strong>A human driver would just skip that turn</strong> and take the next one. Sixth Sense gets the same result a different way: it makes Brazos look 4.2 times more "expensive" to the route planner for the next 3 minutes. The planner then picks San Jacinto on its own.</p>
+      <p>Every time a rule fires, it's logged, so its accuracy can be checked later against what actually happened on that street.</p>
+    </div>
+  </div>
+
+  <details class="deep" style="margin-top:22px">
+    <summary>Terms used in the rule cards</summary>
+    <div class="deep-body">
+      <dl class="glossary">
+        <div><dt>Signal cycle</dt><dd>One full round of red and green at a traffic light, usually 1 to 2 minutes.</dd></div>
+        <div><dt>Queue</dt><dd>The line of cars waiting at a light or turn.</dd></div>
+        <div><dt>Storage ratio</dt><dd>How full the street is between two intersections. 0.74 means the line fills 74% of the space.</dd></div>
+        <div><dt>Discharge headway</dt><dd>Seconds between cars pulling away when the light turns green. About 2 seconds is normal; 5 seconds means the line is barely moving.</dd></div>
+        <div><dt>Cost multiplier</dt><dd>How much a rule penalizes a street in the route planner. ×4.2 means "treat this street as 4.2 times worse than usual."</dd></div>
+        <div><dt>TTL (time to live)</dt><dd>How long a suggestion lasts before it expires on its own.</dd></div>
+        <div><dt>Deadhead</dt><dd>Driving with no passenger, such as heading to a pickup or a waiting spot.</dd></div>
+        <div><dt>Staging</dt><dd>Parking an empty car somewhere to wait for its next ride.</dd></div>
+        <div><dt>Warning time / confidence</dt><dd>How much notice a rule gives before the problem shows up on a map, and how reliable I expect it to be.</dd></div>
+      </dl>
+    </div>
+  </details>
+
+  <div id="rulebook"></div>
+
+  <p class="fn" style="margin-top:30px"><b>These thresholds are starting points, not findings.</b> Each one is set from traffic-engineering basics (how fast cars clear a green light, how much room a street has, how long a light cycle lasts), and each would be adjusted once it's checked against real rule firings. The Integration tab describes how that checking would work.</p>
+</section>
+
+<!-- ============================ 05 ROUTE SCORES ============================ -->
 <section class="pane" id="pane-corridors" role="tabpanel" aria-labelledby="tab-corridors" hidden>
 
   <div class="pane-head">
     <p class="kicker">05 · Results · Route scores</p>
-    <h2>Scoring 16 Austin corridors on six factors</h2>
+    <h2>Scoring 16 Austin streets: which should a self-driving car use?</h2>
+  </div>
+  <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> My scores for <span class="real" style="margin-left:0">Real Austin</span> streets.</p>
+
+  <p class="lede">Ask which street a self-driving car should take and the honest answer is: it depends on several things at once. Instead of hiding that inside a black box, I built one score, the <strong>Segment Efficiency Index (SEI)</strong>, that shows exactly what goes into each decision.</p>
+
+  <div class="block">
+    <div class="sec-head">
+      <h2>The six things that make a street good or bad for a robotaxi</h2>
+    </div>
+    <p class="howto">Each street gets a score from 0 to 10 on each factor, where <b>higher means worse</b>. The percentage is how much that factor counts toward the final score.</p>
+    <div class="factors">
+      <div class="factor"><span class="factor-w">22%</span><div class="factor-t">Unpredictable traffic</div><div class="factor-d">How often travel time swings from normal to terrible. This counts the most.</div></div>
+      <div class="factor"><span class="factor-w">18%</span><div class="factor-t">Traffic lights</div><div class="factor-d">How many lights per mile, and how long they hold you.</div></div>
+      <div class="factor"><span class="factor-w">16%</span><div class="factor-t">Pedestrians</div><div class="factor-d">How many people cross, including mid-block. More crossings mean more sudden stops.</div></div>
+      <div class="factor"><span class="factor-w">15%</span><div class="factor-t">Curb space</div><div class="factor-d">Whether there's a legal place to stop for a pickup.</div></div>
+      <div class="factor"><span class="factor-w">15%</span><div class="factor-t">Energy use</div><div class="factor-d">Battery used per mile compared to the fleet average.</div></div>
+      <div class="factor"><span class="factor-w">14%</span><div class="factor-t">Unprotected left turns</div><div class="factor-d">Left turns without a green arrow, where the car has to wait for a gap in oncoming traffic.</div></div>
+    </div>
   </div>
 
-  <p class="lede">Ask which streets a Waymo should take and the honest answer is that it depends on six things at once. The Segment Efficiency Index makes that dependency explicit rather than burying it in a routing cost function nobody can read.</p>
+  <div class="block">
+    <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+      <div class="prose">
+        <h3 class="sub-h">Why predictable routes matter more than fast ones</h3>
+        <p>A street that always takes 10 minutes can be a better choice than one that usually takes 5 but sometimes takes 25. Riders care about arriving when the app said they would, not just getting a fast trip on a good day. So unpredictability gets the biggest weight.</p>
+        <h3 class="sub-h">Why curb space gets its own score</h3>
+        <p>A fast street with nowhere legal to stop isn't really fast. It's a fast street plus a lap around the block, which adds 4 to 7 minutes for the rider and about 0.4 kWh of battery.</p>
+      </div>
+      <div class="prose">
+        <h3 class="sub-h">What the verdicts mean</h3>
+        <ul class="verdicts">
+          <li><span class="pill prefer">prefer</span> <span><b>Score 70 or higher.</b> A good street to use.</span></li>
+          <li><span class="pill conditional">conditional</span> <span><b>45 to 69.</b> Fine at some times or for some trips. Check the notes column.</span></li>
+          <li><span class="pill avoid">avoid</span> <span><b>Below 45.</b> Don't use it to pass through.</span></li>
+        </ul>
+        <p><strong>"Avoid" rarely means "never."</strong> Most AVOID streets are popular destinations, like South Congress or Sixth Street. The car approaches them on a quieter parallel street and only uses them for the last block.</p>
+      </div>
+    </div>
 
-  <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:34px">
-    <div class="panel">
-      <p class="panel-t">Segment Efficiency Index: composition</p>
-      <pre class="code">SEI = 100 − 10 × Σ (wᵢ · cᵢ)
+    <details class="deep">
+      <summary>The formula, with a worked example</summary>
+      <div class="deep-body split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px">
+        <div>
+          <pre class="code">SEI = 100 − 10 × Σ (wᵢ · cᵢ)
 
 <span class="c">where each cᵢ is scored 0–10, worse = higher</span>
 
@@ -1509,67 +1859,51 @@ svg text { font-family: var(--f-mono); }
   SEI ≥ 70   <span class="s">PREFER</span>
   45 – 69    <span class="s">CONDITIONAL</span>
   SEI &lt; 45   <span class="s">AVOID</span></pre>
-    </div>
-    <div class="prose">
-      <p><strong>Volatility is weighted highest on purpose.</strong> A corridor that is reliably slow can be planned around; a corridor that is fine four days in five and catastrophic on the fifth destroys ETA accuracy, and ETA accuracy is what riders actually rate. Predictability beats raw speed.</p>
-      <p><strong>Curb deficit gets its own term</strong> because a fast corridor you can't legally stop on isn't really a fast corridor. It's a fast corridor plus a lap around the block, which adds 4 to 7 minutes of rider-visible delay and roughly 0.4 kWh.</p>
-      <p><strong>AVOID rarely means never.</strong> Most avoided segments here are high-demand destinations. The point is to avoid them <em>as through-routes</em> and approach them only on the final block, which is exactly what the parallel-pair recommendations in the notes column encode.</p>
-    </div>
+        </div>
+        <div>
+          <p><b>How to read it:</b> multiply each factor score by its weight and add them up. Because the weights add up to 1 and each score is at most 10, that total runs from 0 to 10. Multiplying by 10 puts it on a 0 to 100 scale, and subtracting from 100 flips it so a <b>higher SEI means a better street</b>.</p>
+          <p><b>Example: Aldrich St / Mueller Blvd.</b> Its factor scores are 2, 3, 3, 1, 2, 2 (unpredictable, pedestrians, lights, curb, energy, left turns).</p>
+          <pre class="code">0.22×2 + 0.16×3 + 0.18×3 + 0.15×1 + 0.15×2 + 0.14×2
+= 0.44 + 0.48 + 0.54 + 0.15 + 0.30 + 0.28 = 2.19
+
+SEI = 100 − 10 × 2.19 = <span class="s">78.1  → PREFER</span></pre>
+          <p>Brazos/Colorado, my recommended downtown route, lands at 69.3: just under PREFER, mostly because of downtown's traffic lights.</p>
+        </div>
+      </div>
+    </details>
   </div>
 
+  <div class="sec-head">
+    <h2>All 16 streets, scored</h2>
+  </div>
+  <p class="takeaway" style="margin:0 0 6px"><b>How to read the table:</b> the six factor columns run 0 to 10, where higher is worse. The SEI column combines them, where higher is better. Sort by any factor to see which streets struggle with it.</p>
+
   <div class="controls">
-    <span class="ctl-label">Sort</span>
-    <div class="segbar" id="sortbar" role="group" aria-label="Sort corridors"></div>
+    <span class="ctl-label">Sort by</span>
+    <div class="segbar" id="sortbar" role="group" aria-label="Sort streets"></div>
   </div>
 
   <div class="tblscroll">
     <table class="dt" id="corridors">
       <thead>
         <tr>
-          <th>Corridor / segment</th>
-          <th>Class</th>
-          <th class="num">Vol</th>
-          <th class="num">Ped</th>
-          <th class="num">Sig</th>
-          <th class="num">Curb</th>
-          <th class="num">kWh</th>
-          <th class="num">Turn</th>
-          <th class="num" style="width:118px">SEI</th>
+          <th>Street / segment</th>
+          <th>Type</th>
+          <th class="num" title="Unpredictable traffic, 0–10 (higher is worse)">Unpred.</th>
+          <th class="num" title="Pedestrian crossings, 0–10 (higher is worse)">Peds</th>
+          <th class="num" title="Traffic lights, 0–10 (higher is worse)">Lights</th>
+          <th class="num" title="Lack of curb space, 0–10 (higher is worse)">Curb</th>
+          <th class="num" title="Energy use, 0–10 (higher is worse)">Energy</th>
+          <th class="num" title="Unprotected left turns, 0–10 (higher is worse)">Lefts</th>
+          <th class="num" style="width:118px" title="Segment Efficiency Index, 0–100 (higher is better)">Score (SEI)</th>
           <th>Verdict</th>
-          <th class="note">Operating note</th>
+          <th class="note">Notes</th>
         </tr>
       </thead>
       <tbody id="corridor-body"></tbody>
     </table>
   </div>
-  <p class="fn"><b>Component scores</b> run 0 to 10, where higher is worse, and come from street geometry, signal spacing, land use, and known event constraints. <b>SEI is computed</b> from them using the formula above, so the table is derived rather than asserted. Re-weighting the model changes every verdict consistently. <span class="modeled">Modeled</span></p>
-</section>
-
-<!-- ============================ 05 RULEBOOK ============================ -->
-<section class="pane" id="pane-rulebook" role="tabpanel" aria-labelledby="tab-rulebook" hidden>
-
-  <div class="pane-head">
-    <p class="kicker">04 · Method · Rulebook</p>
-    <h2>Fifteen rules, from driver instinct to machine trigger</h2>
-  </div>
-
-  <p class="lede">Every rule below starts as a sentence a driver would say out loud, and ends as a threshold a machine can evaluate. If a rule cannot survive that translation it does not belong in the book.</p>
-
-  <div class="split" style="align-items:stretch;margin-bottom:10px">
-    <div class="panel">
-      <p class="panel-t">Rule A-01 in the field: the scenario it started from</p>
-      <div id="diagram-a01"></div>
-    </div>
-    <div class="prose">
-      <p><strong>This is the scenario the whole system was built around.</strong> The vehicle intends to turn right at the next intersection. Over two consecutive signal cycles, its cameras watch the queue on that receiving approach grow: six cars, then nine, then twelve, without the front of the queue discharging normally.</p>
-      <p>The map still shows the link green. No probe vehicle has driven it slowly enough to trigger a report, and none will for another two minutes.</p>
-      <p>A human driver keeps going straight and turns at the next signal instead, losing one block but saving four minutes. <strong>Sixth Sense raises the traversal cost of that link by 4.2x for 180 seconds</strong> and lets the planner reach the same conclusion on its own. It then logs the firing so the threshold can be scored against what actually happened.</p>
-    </div>
-  </div>
-
-  <div id="rulebook"></div>
-
-  <p class="fn" style="margin-top:30px"><b>These thresholds are starting points, not findings.</b> Each one is set to a value defensible from traffic-engineering first principles (saturation headway, storage ratio, cycle length), and every one is expected to move once it's scored against real firings. The Integration tab defines the precision/recall loop that does that scoring. <span class="modeled">Modeled</span></p>
+  <p class="fn">Factor scores come from each street's layout, how often its lights are spaced, what's around it, and known event closures. The SEI is calculated from them with the formula above, not assigned by hand, so changing a weight changes every verdict consistently.</p>
 </section>
 
 <!-- ============================ 06 STAGING ============================ -->
@@ -1577,15 +1911,49 @@ svg text { font-family: var(--f-mono); }
 
   <div class="pane-head">
     <p class="kicker">06 · Results · Staging</p>
-    <h2>Where idle cars should wait, and why</h2>
+    <h2>Where should an empty car wait for its next rider?</h2>
+  </div>
+  <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> My scores for 15 <span class="real" style="margin-left:0">Real Austin</span> waiting spots.</p>
+
+  <p class="lede">Between rides, an empty car has to wait somewhere, and where it waits decides how fast it reaches the next rider. I ranked 15 real waiting spots around Austin with a <strong>Staging Position Score (SPS)</strong>. It weighs how busy the area is, how quickly a car there can reach the rest of the city, and whether the curb actually works for a pickup.</p>
+
+  <div class="block">
+    <div class="sec-head">
+      <h2>What makes a good waiting spot</h2>
+    </div>
+    <div class="factors">
+      <div class="factor"><span class="factor-w">up to +45</span><div class="factor-t">Nearby demand</div><div class="factor-d">How many rides are expected in the spot's own neighborhood right now.</div></div>
+      <div class="factor"><span class="factor-w">up to +25</span><div class="factor-t">Reach</div><div class="factor-d">How quickly a car here can get to busy areas nearby. Closer neighborhoods count more.</div></div>
+      <div class="factor"><span class="factor-w neg">up to −20</span><div class="factor-t">Distance from the action</div><div class="factor-d">How far the spot is from the center of all current demand. Waiting far away means long empty drives.</div></div>
+      <div class="factor"><span class="factor-w neg">up to −10</span><div class="factor-t">Curb quality</div><div class="factor-d">Graded A to D. An A curb is wide and legal to stop at. A D curb is cramped or chaotic.</div></div>
+      <div class="factor"><span class="factor-w">± varies</span><div class="factor-t">Events</div><div class="factor-d">A bonus near a crowd leaving a concert or game, or a penalty if the area is closed or jammed.</div></div>
+    </div>
+    <div class="example" style="margin-top:18px">
+      <p class="example-t">Austin example: ACL Fest</p>
+      <p>During ACL, Zilker Park is closed off, so the waiting spot there drops from about 13 points to below zero. Meanwhile the spots in Bouldin and South Congress, where festival crowds actually walk out, each gain 8 to 9 points and move up the ranking. Downtown still comes out on top, because it's busy all night anyway.</p>
+      <p>Try selecting "ACL Fest" below and watch the ranking change.</p>
+    </div>
   </div>
 
-  <p class="lede">An idle vehicle is a decision, not a pause. The Staging Position Score ranks every legal waiting spot in the service area against the demand that's about to show up, the cost of reaching it, and whether the curb will actually work when a rider walks up.</p>
-
   <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-bottom:30px">
-    <div class="panel">
-      <p class="panel-t">Staging Position Score</p>
-      <pre class="code">SPS = 45·D<span class="c">ₗ</span> + 25·R − 20·H − 10·C + E
+    <div>
+      <p class="howto" style="margin-top:0"><b>Try it:</b> change the time, season, or event.</p>
+      <div class="controls" style="padding-top:0">
+        <span class="ctl-label">Time of day</span>
+        <div class="segbar" id="timebar2" role="group" aria-label="Time of day"></div>
+      </div>
+      <div class="controls" style="padding-top:0">
+        <span class="ctl-label">Season</span>
+        <div class="segbar" id="seasonbar" role="group" aria-label="Season"></div>
+      </div>
+      <div class="controls" style="padding-top:0">
+        <span class="ctl-label">Event</span>
+        <div class="segbar" id="eventbar" role="group" aria-label="Active event"></div>
+      </div>
+      <details class="deep">
+        <summary>The formula behind the score</summary>
+        <div class="deep-body">
+          <pre class="code">SPS = 45·D<span class="c">ₗ</span> + 25·R − 20·H − 10·C + E
 
   <span class="k">D</span><span class="c">ₗ  local demand</span>      <span class="c">zone demand at t, 0–1</span>
   <span class="k">R</span>  <span class="c">reachability</span>     <span class="c">Σ demand(z)·e^(−t/8)</span>
@@ -1597,51 +1965,48 @@ svg text { font-family: var(--f-mono); }
   t = dist · 0.047
       + 3.5 <span class="c">if crosses I-35</span>
       + 2.5 <span class="c">if crosses the river</span></pre>
-      <p class="fn" style="margin-top:12px">Reachability decays exponentially with an 8-minute half-life, which is roughly the point where a rider's patience and the dispatch system's willingness to reassign both start to bite.</p>
+          <ul>
+            <li><b>Nearby demand (D<sub>ℓ</sub>)</b> is the neighborhood's demand score as a 0 to 1 value, so it adds up to 45 points.</li>
+            <li><b>Reach (R)</b> averages demand across all neighborhoods, weighting each by e<sup>−t/8</sup>, where t is travel minutes. A neighborhood 8 minutes away counts about 37% as much as one right next door.</li>
+            <li><b>Distance (H)</b> is the travel time to the center of current demand, divided by 26 minutes and capped at 1, so it costs up to 20 points.</li>
+            <li><b>Curb (C)</b> is 0 for grade A, 0.35 for B, 0.7 for C, and 1 for D, costing up to 10 points.</li>
+            <li><b>Events (E)</b> come from the event selected. A few hand-set rules apply on top, such as a +3 bonus for grade-A curbs in summer and keeping cars off Rainey's one-way-in street late at night.</li>
+          </ul>
+        </div>
+      </details>
     </div>
-    <div>
-      <div class="controls" style="padding-top:0">
-        <span class="ctl-label">Time block</span>
-        <div class="segbar" id="timebar2" role="group" aria-label="Time block"></div>
-      </div>
-      <div class="controls" style="padding-top:0">
-        <span class="ctl-label">Season</span>
-        <div class="segbar" id="seasonbar" role="group" aria-label="Season"></div>
-      </div>
-      <div class="controls" style="padding-top:0">
-        <span class="ctl-label">Event</span>
-        <div class="segbar" id="eventbar" role="group" aria-label="Active event"></div>
-      </div>
-      <div class="panel" style="margin-top:6px">
-        <p class="panel-t">Directive: top node</p>
-        <div id="directive"></div>
-      </div>
+    <div class="panel">
+      <p class="panel-t">Best spot right now</p>
+      <div id="directive"></div>
     </div>
   </div>
 
   <div class="sec-head">
-    <h2>Ranked staging nodes</h2>
+    <h2>All 15 spots, ranked</h2>
     <span class="code"><span id="stagectx">—</span></span>
   </div>
+  <p class="takeaway" style="margin:0 0 16px"><b>How to read the bars:</b> each bar shows where a spot's score comes from. Blue is nearby demand, green is reach, orange is an event bonus, gray is what it loses to distance and curb quality, and red is an event penalty. Two spots with the same total can be good for very different reasons.</p>
   <div class="nodes" id="nodelist"></div>
   <div class="legend" style="margin-top:16px">
-    <span class="legend-item"><span class="swatch" style="background:var(--series-1)"></span>Local demand</span>
-    <span class="legend-item"><span class="swatch" style="background:var(--series-3)"></span>Reachability</span>
+    <span class="legend-item"><span class="swatch" style="background:var(--series-1)"></span>Nearby demand</span>
+    <span class="legend-item"><span class="swatch" style="background:var(--series-3)"></span>Reach</span>
     <span class="legend-item"><span class="swatch" style="background:var(--series-2)"></span>Event bonus</span>
-    <span class="legend-item"><span class="swatch" style="background:var(--hair-strong)"></span>Deadhead + curb penalty</span>
+    <span class="legend-item"><span class="swatch" style="background:var(--hair-strong)"></span>Distance + curb penalty</span>
+    <span class="legend-item"><span class="swatch" style="background:var(--st-critical)"></span>Event penalty</span>
   </div>
-  <p class="fn"><b>Bars show the score breakdown,</b> not just the total, so a dispatcher can see <em>why</em> a node ranks where it does and override on grounds the model doesn't carry. A node that scores well purely on reachability is telling you something different than one that scores well on local demand. <span class="modeled">Modeled</span></p>
+  <p class="fn">I show the breakdown instead of just the total so a dispatcher can see <em>why</em> a spot ranks where it does, and override it for reasons the model doesn't know about.</p>
 </section>
 
-<!-- ============================ 07 LIVE COVERAGE ============================ -->
+<!-- ============================ 07 LIVE SIMULATION ============================ -->
 <section class="pane" id="pane-live" role="tabpanel" aria-labelledby="tab-live" hidden>
 
   <div class="pane-head">
     <p class="kicker">07 · Live simulation</p>
-    <h2>A 48-vehicle fleet, coordinating in real time</h2>
+    <h2>A 48-car fleet, coordinating in real time</h2>
   </div>
+  <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> A simulated fleet on a simplified map of <span class="real" style="margin-left:0">Real Austin</span> neighborhoods. The coordination logic is real code running live in your browser.</p>
 
-  <p class="lede">A staging plan picked once a shift is just a snapshot. This is the same fleet a minute later: vehicles reporting position, a coordinator matching surplus to deficit before a rider ever opens the app, and every dispatch checked against what the rest of the fleet already committed to.</p>
+  <p class="lede">A waiting plan made once a shift goes stale fast. This tab shows what happens minute to minute: 48 simulated cars, and a coordinator that keeps moving spare cars to the neighborhoods that need them.</p>
 
   <div class="stage">
     <div class="controls">
@@ -1654,57 +2019,69 @@ svg text { font-family: var(--f-mono); }
       <div>
         <div class="mapwrap" id="livemapwrap"></div>
         <div class="dot-legend" style="margin-top:12px">
-          <span class="legend-item"><span class="swatch circle" style="background:var(--st-good)"></span>Available</span>
-          <span class="legend-item"><span class="swatch circle" style="background:var(--st-warning)"></span>Repositioning</span>
-          <span class="legend-item"><span class="swatch circle" style="background:var(--ink-3)"></span>On trip</span>
-          <span class="legend-item"><span class="swatch" style="background:var(--st-critical);border-radius:50%;opacity:.85"></span>Dashed ring = zone below target</span>
+          <span class="legend-item"><span class="swatch circle" style="background:var(--st-good)"></span>Free car</span>
+          <span class="legend-item"><span class="swatch circle" style="background:var(--st-warning)"></span>Moving to a new area</span>
+          <span class="legend-item"><span class="swatch circle" style="background:var(--ink-3)"></span>Carrying a rider</span>
+          <span class="legend-item"><span class="swatch" style="background:var(--st-critical);border-radius:50%;opacity:.85"></span>Dashed ring = needs more cars</span>
         </div>
       </div>
       <div>
-        <p class="panel-t">Dispatch ticker</p>
+        <p class="panel-t">Moves as they happen</p>
         <div class="ticker" id="ticker"></div>
       </div>
     </div>
+    <p class="takeaway"><b>What you're looking at:</b> each circle is a neighborhood. The numbers inside are <b>cars available or on the way / cars needed</b>. A dashed ring means that neighborhood is short. Each dot is a car, and the list on the right shows every move the coordinator makes.</p>
+  </div>
+
+  <div class="block">
+    <div class="sec-head">
+      <h2>How the fleet coordinates</h2>
+    </div>
+    <ol class="steps">
+      <li><b>Check.</b> Every 1.5 seconds, the system looks at where all 48 cars are and estimates how many each neighborhood needs right now.</li>
+      <li><b>Match.</b> If a neighborhood is short, it finds the closest spare car and sends it there. It only takes cars from neighborhoods that have more than they need, and won't send a car more than 22 minutes away.</li>
+      <li><b>Double-check.</b> Before sending a car, it counts the cars already heading to that neighborhood. This keeps it from sending two cars to fill one gap.</li>
+    </ol>
   </div>
 
   <div class="stats" id="live-stats"></div>
 
   <div class="callout pine">
-    <h4>What's actually running on this tab</h4>
-    <p><strong>The coordination algorithm is real and live.</strong> It re-runs in your browser roughly every 1.5 seconds, recomputing demand, checking which zones sit below target, matching the nearest free vehicle to the largest gap, and refusing to send a second car to a zone that already has one en route. That refusal is the entire point of fleet-to-fleet awareness, and you can watch it happen in the ticker above.</p>
-    <p><strong>What isn't real:</strong> the 48 vehicles are a simulated fleet, not Waymo's actual cars. No outside party has access to that telemetry, and this project is an independent concept, not affiliated with or endorsed by Waymo. The reports you submit below are stored in this browser only, the same way the field-intel log on the Integration tab works. The <a href="#" data-goto="tab-integrate" style="color:inherit">Integration tab</a> gives the exact message schema this would run on against real fleet and rider data.</p>
+    <h4>What's real and what's simulated</h4>
+    <p><strong>Real:</strong> the coordination logic. It's actual code running in your browser right now, not a recording.</p>
+    <p><strong>Simulated:</strong> the 48 cars and their rides. No outside party has access to Waymo's fleet data, and this project is an independent concept, not affiliated with or endorsed by Waymo. Condition reports you submit below are stored in your browser only. The <a href="#" data-goto="tab-integrate" style="color:inherit">Integration tab</a> shows how this would connect to real fleet and rider data.</p>
   </div>
 
   <div class="callout pine tested">
     <span class="tested-badge">Tested</span>
     <div>
-      <h4>How the dispatch logic is checked</h4>
-      <p>The coordinator is covered by an automated test (<code>test.js</code> in the project repo) that runs 3,000 simulation cycles across all six time blocks and checks three rules after every cycle: the fleet always has exactly 48 vehicles, no zone is sent more cars than it needs, and no zone gives away cars below its own target.</p>
-      <p>The third check caught a real bug. The coordinator built its list of spare cars once per cycle and never re-checked it, so it could drain a zone below target and then pull cars back on the next cycle. After the fix, all three checks pass and the fleet makes roughly half as many repositioning trips.</p>
+      <h4>How the coordination logic is checked</h4>
+      <p>An automated test (<code>test.js</code> in the project repo) runs 3,000 cycles of this simulation across all six times of day. After every cycle it checks three things: the fleet always has exactly 48 cars, no neighborhood is sent more cars than it needs, and no neighborhood gives away cars it needs itself.</p>
+      <p>The third check caught a real bug. The coordinator made its list of spare cars once per cycle and never updated it, so it could take too many cars from one neighborhood and then pull them back on the next cycle. After the fix, all three checks pass and the fleet makes about half as many repositioning trips.</p>
     </div>
   </div>
 
   <div class="block" style="margin-top:34px">
     <div class="sec-head">
-      <h2>Coverage by zone</h2>
-      <span class="code">Target = ⌈ demand ÷ <span id="dpv-label">14</span> ⌉ · floor 1 · cap 9</span>
+      <h2>How many cars each neighborhood needs right now</h2>
+      <span class="code">Cars needed = demand ÷ <span id="dpv-label">24</span>, rounded up · min 1 · max 9</span>
     </div>
     <div class="tblscroll">
       <table class="dt" id="coverage-table"></table>
     </div>
-    <p class="fn">The "at least 4 free cars on a busy corridor" example from the brief comes straight out of this rule once demand is high enough. It's not a special case written in for South Congress. The same formula sets a lower target for Mueller at 2am and a higher one for the UT campus zone during a football egress.</p>
+    <p class="fn">Busier neighborhoods get more cars. The "at least 4 spare cars on a busy street like South Congress" idea from my original plan isn't written in as a special case. It comes out of this same formula when demand is high enough. The same formula gives Mueller fewer cars at 2 am and the UT area more after a football game.</p>
   </div>
 
   <div class="split" style="margin-top:34px;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)">
     <div class="panel">
-      <p class="panel-t">Report live conditions <span style="text-transform:none;letter-spacing:0;font-weight:400">(this browser only)</span></p>
+      <p class="panel-t">Try it: report something happening on the street <span style="text-transform:none;letter-spacing:0;font-weight:400">(this browser only)</span></p>
       <form class="logform" id="reportform">
         <div class="field">
-          <label for="rep-zone">Zone</label>
+          <label for="rep-zone">Neighborhood</label>
           <select id="rep-zone"></select>
         </div>
         <div class="field">
-          <label for="rep-sev">Severity</label>
+          <label for="rep-sev">How busy</label>
           <select id="rep-sev">
             <option value="1">Elevated</option>
             <option value="2" selected>Heavy</option>
@@ -1717,7 +2094,7 @@ svg text { font-family: var(--f-mono); }
         </div>
         <button class="btn" type="submit" style="grid-column:1/-1">Submit report</button>
       </form>
-      <p class="fn" style="margin-top:12px">A report raises that zone's demand for 6 minutes, decaying linearly, then folds back into ordinary coverage targets. Submit one and watch its zone's target and ring update on the next tick.</p>
+      <p class="fn" style="margin-top:12px">A report boosts that neighborhood's demand for 6 minutes, fading out steadily. Submit one and watch its target and ring change on the next update.</p>
     </div>
     <div class="panel">
       <p class="panel-t">Active reports</p>
@@ -1733,52 +2110,91 @@ svg text { font-family: var(--f-mono); }
     <p class="kicker">08 · Appendix · Integration</p>
     <h2>How this would plug into a real fleet</h2>
   </div>
+  <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> A design proposal: how I'd connect Sixth Sense to real fleet data.</p>
 
-  <p class="lede">None of this is useful as a document. It is useful as two JSON objects on a message bus, a console a dispatcher actually watches, and a feedback loop that scores the rules against what really happened.</p>
+  <p class="lede">This is the most technical part of the project. It covers what data Sixth Sense would read, what it would send, and how I'd measure whether it works. The short version is on the page, and the full message formats are in the expandable section.</p>
 
   <div class="block">
     <div class="sec-head">
-      <h2>Where the layer sits</h2>
-      <span class="code">Architecture</span>
+      <h2>Where Sixth Sense fits</h2>
     </div>
     <div class="flow">
       <div class="flow-step">
-        <div class="flow-k">Upstream</div>
-        <div class="flow-t">Perception stack</div>
-        <div class="flow-d">Existing detections and tracks. Read-only subscription: no new sensors, no new compute on the safety path.</div>
+        <div class="flow-k">Reads from</div>
+        <div class="flow-t">The car's sensors</div>
+        <div class="flow-d">Uses what the car already detects. Read-only: no new sensors, and nothing added to the safety-critical system.</div>
       </div>
       <div class="flow-step hi">
-        <div class="flow-k">This layer</div>
-        <div class="flow-t">Rules engine</div>
-        <div class="flow-d">Evaluates the 15 rules at 2 Hz. Emits advisories with a TTL. Stateless per-vehicle; thresholds served from config.</div>
+        <div class="flow-k">This project</div>
+        <div class="flow-t">Sixth Sense rules</div>
+        <div class="flow-d">Checks the 16 rules twice a second and sends out suggestions that expire after a set time.</div>
       </div>
       <div class="flow-step">
-        <div class="flow-k">Downstream A</div>
+        <div class="flow-k">Sends to</div>
         <div class="flow-t">Route planner</div>
-        <div class="flow-d">Consumes link-cost multipliers. Free to ignore any advisory. Never receives a command.</div>
+        <div class="flow-d">Receives suggestions as route costs. Free to ignore any of them, and never receives a command.</div>
       </div>
       <div class="flow-step">
-        <div class="flow-k">Downstream B</div>
+        <div class="flow-k">Sends to</div>
         <div class="flow-t">Fleet dispatch</div>
-        <div class="flow-d">Consumes staging directives and curb reassignments. Pushes rider-facing pin updates.</div>
+        <div class="flow-d">Receives waiting-spot suggestions and pickup-point changes, and updates the rider's pin in the app.</div>
       </div>
       <div class="flow-step">
-        <div class="flow-k">Loop</div>
-        <div class="flow-t">Ops console</div>
-        <div class="flow-d">Humans confirm or dispute firings. Scored nightly into threshold updates.</div>
+        <div class="flow-k">Feedback</div>
+        <div class="flow-t">Operations team</div>
+        <div class="flow-d">People confirm or dispute each rule firing. The results tune the rules every night.</div>
       </div>
     </div>
   </div>
 
   <div class="block">
     <div class="sec-head">
-      <h2>Message contracts</h2>
-      <span class="code">Schema</span>
+      <h2>How I'd measure whether it works</h2>
     </div>
-    <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
-      <div>
-        <p class="panel-t">RouteAdvisory: emitted per firing</p>
-        <pre class="code">{
+    <div class="stats">
+      <div class="stat"><div class="stat-v" style="color:var(--ink);font-size:24px">Empty-mile ratio</div><div class="stat-l">Main metric · fleet</div><div class="stat-d">Miles with no passenger ÷ total miles. The one number the waiting-spot model is responsible for.</div></div>
+      <div class="stat"><div class="stat-v" style="color:var(--ink);font-size:24px">Worst-case arrival error</div><div class="stat-l">Main metric · rider</div><div class="stat-d">How far off the arrival time is on the worst 10% of trips (p90). Riders remember the bad ones, so this is where better predictability should show up first.</div></div>
+      <div class="stat"><div class="stat-v" style="color:var(--ink);font-size:24px">Battery per paid mile</div><div class="stat-l">Main metric · energy</div><div class="stat-d">Counts only miles with a rider, so empty driving can't hide in the average.</div></div>
+      <div class="stat"><div class="stat-v" style="color:var(--ink);font-size:24px">Rule accuracy</div><div class="stat-l">Safeguard</div><div class="stat-d">How often each rule's warning was right (precision). Below 60%, the rule gets loosened or retired.</div></div>
+    </div>
+    <div class="callout">
+      <h4>The risk that could sink this if ignored: too many reroutes</h4>
+      <p>A system that changes the route every 30 seconds could improve every number above while making the ride feel jumpy and the arrival time feel unreliable.</p>
+      <p><strong>My safeguard:</strong> allow at most one accepted reroute per car every 4 minutes, and track how often that limit gets hit. If it's hit often, the rules are too sensitive, no matter what the accuracy numbers say.</p>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="sec-head">
+      <h2>Replacing my estimates with real data</h2>
+    </div>
+    <p class="howto">Every input I estimated has a real data source that could replace it, without changing the logic that uses it.</p>
+    <div class="tblscroll">
+      <table class="dt">
+        <thead><tr><th>Model input</th><th>Currently</th><th>Production source</th><th class="note">Notes</th></tr></thead>
+        <tbody>
+          <tr><td class="nm">Zone demand</td><td>Generator dot product</td><td>Uber trip-request density, 15-min bins, H3 res-8</td><td class="note">Requests, not completed trips. Unserved demand is the signal that matters for staging.</td></tr>
+          <tr><td class="nm">Travel time</td><td>Distance + barrier penalties</td><td>Fleet GPS traces, per-link per-time-block percentiles</td><td class="note">Carry p50 and p90; the gap between them <em>is</em> the volatility term.</td></tr>
+          <tr><td class="nm">Corridor components</td><td>Authored 0–10 scores</td><td>City of Austin signal inventory, ATD crash and volume data, fleet disengagement logs</td><td class="note">Curb deficit from the city's curb inventory plus observed successful-stop rate per segment.</td></tr>
+          <tr><td class="nm">Rule thresholds</td><td>First-principles estimates</td><td>Scored firings, nightly precision/recall</td><td class="note">A firing is a true positive if the avoided link's realised travel time exceeded its prediction by the margin the rule claimed.</td></tr>
+          <tr><td class="nm">Energy curve</td><td>Drag + constant overhead</td><td>Vehicle CAN pack-power logs vs. speed and ambient</td><td class="note">Split HVAC from compute; the Austin summer term is large enough to warrant its own coefficient.</td></tr>
+          <tr><td class="nm">Event calendar</td><td>Hand-entered</td><td>ACL, Q2 Stadium, Moody Center, DKR, Circuit of the Americas feeds</td><td class="note">Egress time matters more than start time. Ingest doors-close, not doors-open.</td></tr>
+          <tr><td class="nm">Fleet position</td><td>Simulated, in-browser</td><td>Vehicle CAN/GPS broadcast over the fleet's internal mesh, ~1 Hz</td><td class="note">The coordinator becomes a server process; the tick loop shown on the Live simulation tab is otherwise unchanged.</td></tr>
+          <tr><td class="nm">Public condition reports</td><td>localStorage, this browser only</td><td>An in-app "traffic tip" affordance (rider app or a driver-facing partner app), moderated ingestion</td><td class="note">Same decay-weighted demand bonus; the moderation queue is the only new component the real version needs.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="block">
+    <details class="deep">
+      <summary>Message formats (JSON) for engineers</summary>
+      <div class="deep-body">
+        <p>These are the three messages Sixth Sense would send in production. JSON is a standard text format that software systems use to pass data to each other.</p>
+        <div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+          <div>
+            <p class="panel-t">RouteAdvisory: sent each time a rule fires</p>
+            <pre class="code">{
   <span class="k">"schema"</span>: <span class="s">"sixthsense.route_advisory/1"</span>,
   <span class="k">"vehicleId"</span>: <span class="s">"ATX-0417"</span>,
   <span class="k">"emittedAt"</span>: <span class="s">"2026-09-14T18:42:07.310Z"</span>,
@@ -1808,10 +2224,10 @@ svg text { font-family: var(--f-mono); }
     <span class="k">"deltaKwh"</span>: -0.09
   }
 }</pre>
-      </div>
-      <div>
-        <p class="panel-t">StagingDirective: emitted per idle vehicle</p>
-        <pre class="code">{
+          </div>
+          <div>
+            <p class="panel-t">StagingDirective: sent to each empty car</p>
+            <pre class="code">{
   <span class="k">"schema"</span>: <span class="s">"sixthsense.staging_directive/1"</span>,
   <span class="k">"vehicleId"</span>: <span class="s">"ATX-0417"</span>,
   <span class="k">"issuedAt"</span>: <span class="s">"2026-09-14T22:05:00Z"</span>,
@@ -1838,14 +2254,11 @@ svg text { font-family: var(--f-mono); }
   <span class="k">"rulesApplied"</span>: [<span class="s">"C-01"</span>, <span class="s">"C-03"</span>, <span class="s">"C-04"</span>],
   <span class="k">"binding"</span>: <span class="s">"advisory"</span>
 }</pre>
-      </div>
-    </div>
-    <p class="fn" style="margin-top:16px">The <b>Live simulation</b> tab runs a client-side simulation of this same exchange (a coordinator receiving positions, computing coverage, and emitting directives) on a 1.5 s tick instead of a message bus. Its dispatch decisions serialize to the same shape as <code>RouteAdvisory.effect</code> above, shown below as the production contract for that loop.</p>
-  </div>
-
-  <div class="block">
-    <p class="panel-t">CoverageDirective: emitted by the fleet coordinator per reposition</p>
-    <pre class="code">{
+          </div>
+        </div>
+        <p class="fn" style="margin-top:16px">The Live simulation tab runs a browser version of this same exchange: a coordinator receives car positions, works out coverage, and sends moves every 1.5 seconds instead of over a real message system. The production format for those moves is below.</p>
+        <p class="panel-t" style="margin-top:20px">CoverageDirective: sent each time the coordinator moves a car</p>
+        <pre class="code">{
   <span class="k">"schema"</span>: <span class="s">"sixthsense.coverage_directive/1"</span>,
   <span class="k">"issuedAt"</span>: <span class="s">"2026-09-14T21:58:12.004Z"</span>,
   <span class="k">"vehicleId"</span>: <span class="s">"ATX-1042"</span>,
@@ -1863,64 +2276,27 @@ svg text { font-family: var(--f-mono); }
     <span class="k">"crowdReportBonus"</span>: 14.6
   }
 }</pre>
-    <p class="fn" style="margin-top:10px"><code>skippedAlreadyEnroute</code> is the field the whole "vehicles know where every other one is" requirement rests on. Every candidate zone is scored on vehicles <em>already committed</em> (available on-site plus already en route), never on available vehicles alone, so a second car is never dispatched to close a gap the fleet has already closed.</p>
+        <p class="fn" style="margin-top:10px"><code>skippedAlreadyEnroute</code> is the field the whole "cars know where every other car is" idea rests on. Every neighborhood is judged by the cars already committed to it (parked there plus on the way), never by parked cars alone. So a second car is never sent to fill a gap the fleet has already filled.</p>
+      </div>
+    </details>
   </div>
 
   <div class="block">
     <div class="sec-head">
-      <h2>Replacing the synthetic inputs</h2>
-      <span class="code">Data plan</span>
-    </div>
-    <div class="tblscroll">
-      <table class="dt">
-        <thead><tr><th>Model input</th><th>Currently</th><th>Production source</th><th class="note">Notes</th></tr></thead>
-        <tbody>
-          <tr><td class="nm">Zone demand</td><td>Generator dot product</td><td>Uber trip-request density, 15-min bins, H3 res-8</td><td class="note">Requests, not completed trips. Unserved demand is the signal that matters for staging.</td></tr>
-          <tr><td class="nm">Travel time</td><td>Distance + barrier penalties</td><td>Fleet GPS traces, per-link per-time-block percentiles</td><td class="note">Carry p50 and p90; the gap between them <em>is</em> the volatility term.</td></tr>
-          <tr><td class="nm">Corridor components</td><td>Authored 0–10 scores</td><td>City of Austin signal inventory, ATD crash and volume data, fleet disengagement logs</td><td class="note">Curb deficit from the city's curb inventory plus observed successful-stop rate per segment.</td></tr>
-          <tr><td class="nm">Rule thresholds</td><td>First-principles estimates</td><td>Scored firings, nightly precision/recall</td><td class="note">A firing is a true positive if the avoided link's realised travel time exceeded its prediction by the margin the rule claimed.</td></tr>
-          <tr><td class="nm">Energy curve</td><td>Drag + constant overhead</td><td>Vehicle CAN pack-power logs vs. speed and ambient</td><td class="note">Split HVAC from compute; the Austin summer term is large enough to warrant its own coefficient.</td></tr>
-          <tr><td class="nm">Event calendar</td><td>Hand-entered</td><td>ACL, Q2 Stadium, Moody Center, DKR, Circuit of the Americas feeds</td><td class="note">Egress time matters more than start time. Ingest doors-close, not doors-open.</td></tr>
-          <tr><td class="nm">Fleet position</td><td>Simulated, in-browser</td><td>Vehicle CAN/GPS broadcast over the fleet's internal mesh, ~1 Hz</td><td class="note">The coordinator becomes a server process; the tick loop shown on the Live simulation tab is otherwise unchanged.</td></tr>
-          <tr><td class="nm">Public condition reports</td><td>localStorage, this browser only</td><td>An in-app "traffic tip" affordance (rider app or a driver-facing partner app), moderated ingestion</td><td class="note">Same decay-weighted demand bonus; the moderation queue is the only new component the real version needs.</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head">
-      <h2>Success metrics</h2>
-      <span class="code">Measurement</span>
-    </div>
-    <div class="stats">
-      <div class="stat"><div class="stat-v" style="color:var(--ink)">Deadhead ratio</div><div class="stat-l">Primary · fleet</div><div class="stat-d">Unoccupied miles ÷ total miles. The single number the staging model is accountable for.</div></div>
-      <div class="stat"><div class="stat-v" style="color:var(--ink)">p90 ETA error</div><div class="stat-l">Primary · rider</div><div class="stat-d">Riders rate the tail, not the median. Volatility reduction should show here first.</div></div>
-      <div class="stat"><div class="stat-v" style="color:var(--ink)">kWh / paid mile</div><div class="stat-l">Primary · energy</div><div class="stat-d">Paid, not total. Otherwise staging improvements hide inside the denominator.</div></div>
-      <div class="stat"><div class="stat-v" style="color:var(--ink)">Rule precision</div><div class="stat-l">Guardrail</div><div class="stat-d">Per rule. A rule below 0.6 gets its threshold widened or is retired.</div></div>
-    </div>
-    <div class="callout">
-      <h4>The metric that would kill this if ignored</h4>
-      <p><strong>Reroute churn.</strong> A layer that fires often enough to change the route every 30 seconds will improve every metric above while making the ride feel erratic and the ETA feel dishonest. Cap advisories at one accepted reroute per 4 minutes per vehicle, and track how often that cap gets hit. If it's hitting often, the thresholds are too loose no matter what precision says.</p>
-    </div>
-  </div>
-
-  <div class="block">
-    <div class="sec-head">
-      <h2>Field intel log</h2>
-      <span class="code">Human loop</span>
+      <h2>Field notes: what sensors can't tell you</h2>
     </div>
     <div class="prose" style="margin-bottom:20px">
-      <p>The rules encode what a driver knows. The log is how the fleet keeps learning things no sensor will report: that a specific curb is blocked every Tuesday morning, that a construction detour has moved, that a venue changed its egress route. Ops staff and field technicians enter observations against a corridor and a rule, and those entries feed threshold tuning. Where a pattern holds steady, it becomes a scheduled constraint.</p>
+      <p>The rules capture what a driver knows. This log captures what no sensor will report: a curb that's blocked every Tuesday morning, a construction detour that moved, a venue that changed its exit route.</p>
+      <p>Operations staff would log an observation against a street and a rule. Those notes feed into tuning the rules, and patterns that hold up become scheduled rules of their own.</p>
     </div>
     <div class="panel">
       <form class="logform" id="logform">
         <div class="field">
-          <label for="log-corridor">Corridor / location</label>
+          <label for="log-corridor">Street / location</label>
           <input id="log-corridor" type="text" placeholder="e.g. Red River @ 8th" required>
         </div>
         <div class="field">
-          <label for="log-window">Time window</label>
+          <label for="log-window">When</label>
           <input id="log-window" type="text" placeholder="e.g. Thu–Sat 22:00–02:30">
         </div>
         <div class="field">
@@ -1928,16 +2304,16 @@ svg text { font-family: var(--f-mono); }
           <select id="log-rule"></select>
         </div>
         <div class="field" style="grid-column:1/-1">
-          <label for="log-obs">Observation</label>
+          <label for="log-obs">What did you see?</label>
           <textarea id="log-obs" placeholder="What did you see that the system would not have known?" required></textarea>
         </div>
         <div style="display:flex;gap:8px">
-          <button class="btn" type="submit">Log entry</button>
+          <button class="btn" type="submit">Add note</button>
           <button class="btn ghost" type="button" id="log-export">Export JSON</button>
         </div>
       </form>
       <div class="entries" id="entries"></div>
-      <p class="fn" style="margin-top:16px"><b>This demo stores entries in your browser only</b>, so the page stays publicly shareable. In deployment the same form <code>POST</code>s to <code>/v1/field-intel</code> with the corridor, window, rule id, observer id and free text, and entries become visible fleet-wide. The export button emits exactly that payload shape.</p>
+      <p class="fn" style="margin-top:16px"><b>This demo saves notes in your browser only</b>, so the page stays safe to share publicly. In a real deployment, the same form would send the street, time window, rule, observer and note to a server (<code>POST /v1/field-intel</code>), and notes would be visible across the fleet. The export button shows exactly that format.</p>
     </div>
   </div>
 </section>
@@ -2326,10 +2702,10 @@ function segbar(el, items, initial, onPick) {
 
 function chartLead() {
   const rows = [
-    { label:"Onboard: queue growth",  lo:15,  hi:40,  s:"--series-3" },
-    { label:"Onboard: green starve",  lo:20,  hi:50,  s:"--series-3" },
-    { label:"V2I signal feed",         lo:45,  hi:90,  s:"--series-1" },
-    { label:"Fleet peer reports",      lo:60,  hi:140, s:"--series-1" },
+    { label:"Own cameras: line grows", lo:15,  hi:40,  s:"--series-3" },
+    { label:"Own cameras: green stall", lo:20,  hi:50,  s:"--series-3" },
+    { label:"Traffic-signal feed",     lo:45,  hi:90,  s:"--series-1" },
+    { label:"Other fleet cars",        lo:60,  hi:140, s:"--series-1" },
     { label:"Crowd-sourced map",       lo:150, hi:420, s:"--series-2" }
   ];
   const W = 440, LEFT = 152, RIGHT = 24, top = 26, rh = 34;
@@ -2536,10 +2912,10 @@ function drawZoneOut() {
   h += `<div style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.1em;color:var(--ink-3);margin-top:3px">${z.id} · ${tb.span}</div>`;
   h += `<div style="display:flex;align-items:baseline;gap:9px;margin-top:16px">
           <span style="font-size:38px;font-weight:700;letter-spacing:-0.03em;color:${rampColor(d)};line-height:1">${Math.round(d)}</span>
-          <span style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3)">Demand index</span>
+          <span style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.1em;text-transform:uppercase;color:var(--ink-3)">Demand score (0–100)</span>
         </div>`;
 
-  h += `<dl class="readout"><dt>Contributing generators at ${tb.label}</dt><dd>`;
+  h += `<dl class="readout"><dt>What's driving demand (${tb.label}, ${tb.span})</dt><dd>`;
   rows.forEach(r => {
     h += `<div class="gen-bar"><span>${r.g.label}</span>
             <span class="gen-track"><span class="gen-fill" style="width:${Math.max(2, (r.raw / top) * 100)}%"></span></span>
@@ -2547,17 +2923,17 @@ function drawZoneOut() {
   });
   h += `</dd>`;
 
-  h += `<dt>Staging nodes in zone</dt><dd>`;
+  h += `<dt>Waiting spots in this neighborhood</dt><dd>`;
   h += nodes.length
-    ? nodes.map(n => `<div style="margin-bottom:6px"><span style="font-family:var(--f-mono);font-size:11px;color:var(--accent);font-weight:600">${n.id}</span> ${n.name} <span style="font-family:var(--f-mono);font-size:10px;color:var(--ink-3)">· curb ${n.curb} · ${n.cap} veh</span></div>`).join("")
-    : `<span style="color:var(--ink-3)">None designated. Served from adjacent zones.</span>`;
+    ? nodes.map(n => `<div style="margin-bottom:6px"><span style="font-family:var(--f-mono);font-size:11px;color:var(--accent);font-weight:600">${n.id}</span> ${n.name} <span style="font-family:var(--f-mono);font-size:10px;color:var(--ink-3)">· curb grade ${n.curb} · fits ${n.cap} cars</span></div>`).join("")
+    : `<span style="color:var(--ink-3)">None here. Covered from nearby neighborhoods.</span>`;
   h += `</dd></dl>`;
 
   document.getElementById("zoneout").innerHTML = h;
 }
 
 function drawHeat() {
-  let h = `<thead><tr><th class="rowh">Zone</th>`;
+  let h = `<thead><tr><th class="rowh">Neighborhood</th>`;
   TIME_BLOCKS.forEach(t => { h += `<th title="${t.span}">${t.label}</th>`; });
   h += `</tr></thead><tbody>`;
 
@@ -2611,20 +2987,46 @@ function drawCorridors() {
    RENDER — rulebook
    ============================================================ */
 
+/* plain-English summary of each rule's action, shown first on the card;
+   the exact technical action (r.act) stays available under "Show the technical rule" */
+const PLAIN_ACT = {
+  "A-01": "Makes that street look 4.2 times longer to the route planner for 3 minutes. The planner usually picks the next turn instead.",
+  "A-02": "Stays in the through lane and waits a block before changing lanes, instead of committing to a turn lane that may be blocked.",
+  "A-03": "Treats the street as blocked for 4 minutes, even though the light is green. This is the most valuable rule: a map sees a green light and a short street and thinks everything is fine.",
+  "A-04": "Steers around that intersection from every direction for the next two light cycles.",
+  "B-01": "Moves the pickup spot to the next legal curb and updates the rider's pin before the car arrives, never after.",
+  "B-02": "Picks up on the far side of the intersection, so the car isn't stuck in the line at the light with its door open. Bus stops are placed this way for the same reason.",
+  "B-03": "Rejects any pickup spot that would make the rider cross a busy road, even if it adds time.",
+  "B-04": "Chooses a stop where the rider's door opens onto the sidewalk. On one-way streets, that decides which side of the street works.",
+  "C-01": "Parks at the best nearby waiting spot instead of circling. Circling uses extra battery and doesn't get the car anywhere better.",
+  "C-02": "Prefers a shaded or covered spot within 3 minutes. Cooling down a car that sat in the sun costs battery, and the rider gets into a hot car.",
+  "C-03": "Waits 2 to 4 blocks away along the path crowds walk out, never right next to the venue, where the car would get stuck in the same traffic.",
+  "C-04": "Only drives across town if the extra demand there is worth the trip. This keeps the whole fleet from chasing the same rush and arriving after it's over.",
+  "D-01": "Prefers main roads over the highway. A mile at 65 mph uses about 22% more battery than a mile at 35 mph.",
+  "D-02": "Prefers streets where stops are predictable. Planned braking puts 60 to 70% of the energy back into the battery; a sudden stop wastes it.",
+  "D-03": "Counts every minute of waiting as about 0.02 kWh of battery in every route decision, so delays carry a real energy cost.",
+  "E-01": "Doesn't change the car's route. Instead, the app tells the rider when a frequent bus or train covers the same trip."
+};
+
 function drawRulebook() {
   let h = "";
   RULES.forEach(f => {
-    h += `<div class="family">Family ${f.fam}: ${f.famName}<span>${f.famNote}</span></div><div class="rules">`;
+    h += `<div class="family">Group ${f.fam}: ${f.famName}<span>${f.famNote}</span></div><div class="rules">`;
     f.items.forEach(r => {
       h += `<article class="rule">
         <div class="rule-h"><span class="rule-id">${r.id}</span><span class="rule-n">${r.name}</span></div>
         <dl>
-          <dt>Human instinct</dt><dd class="human">“${r.human}”</dd>
-          <dt>Machine trigger</dt><dd class="trig">${r.trig.replace(/\n/g, "<br>")}</dd>
-          <dt>Action</dt><dd>${r.act}</dd>
-          <dt>Fallback if sensing degrades</dt><dd>${r.fb}</dd>
+          <dt>What a good driver would say</dt><dd class="human">“${r.human}”</dd>
+          <dt>What Sixth Sense does</dt><dd>${PLAIN_ACT[r.id] || r.act}</dd>
         </dl>
-        <div class="rule-f"><span>Lead <b>${r.lead}</b></span><span>Confidence <b>${r.conf}</b></span></div>
+        <details class="rule-more"><summary>Show the technical rule</summary>
+          <dl>
+            <dt>What the car measures (trigger)</dt><dd class="trig">${r.trig.replace(/\n/g, "<br>")}</dd>
+            <dt>Exact action</dt><dd>${r.act}</dd>
+            <dt>If the sensors can't see clearly</dt><dd>${r.fb}</dd>
+          </dl>
+        </details>
+        <div class="rule-f"><span>Warning time <b>${r.lead}</b></span><span>Confidence <b>${r.conf}</b></span></div>
       </article>`;
     });
     h += `</div>`;
@@ -2709,7 +3111,7 @@ function drawDiagram() {
 
   /* ego vehicle */
   s += `<rect x="34" y="145" width="24" height="13" rx="2.5" fill="${acc}"/>`;
-  s += `<text x="46" y="139" fill="${ink}" font-size="9" font-weight="600" text-anchor="middle">ego</text>`;
+  s += `<text x="46" y="139" fill="${ink}" font-size="9" font-weight="600" text-anchor="middle">our car</text>`;
 
   s += `<text x="255" y="146" fill="${good}" font-size="9.5" font-weight="600" text-anchor="middle">continue through</text>`;
   s += `<text x="352" y="214" fill="${good}" font-size="9.5" font-weight="600">turn here</text>`;
@@ -2749,7 +3151,7 @@ function drawStaging() {
       <div class="node-rk">${i + 1}</div>
       <div>
         <div class="node-nm">${r.n.name}</div>
-        <div class="node-meta">${r.n.id} · ${r.n.zone} · curb ${r.n.curb} · cap ${r.n.cap} · deadhead ${r.dh.toFixed(1)} min</div>
+        <div class="node-meta">${r.n.id} · ${r.n.zone} · curb grade ${r.n.curb} · fits ${r.n.cap} cars · ${r.dh.toFixed(1)} min from the action</div>
         <div class="node-note">${r.n.note}</div>
       </div>
       <div class="bars">
@@ -2771,13 +3173,13 @@ function drawStaging() {
 
   document.getElementById("directive").innerHTML =
     `<div style="font-size:17px;font-weight:600;letter-spacing:-0.015em;margin-bottom:2px">${t.n.name}</div>
-     <div style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.09em;color:var(--ink-3);margin-bottom:13px">${t.n.id} · zone ${t.n.zone} · curb grade ${t.n.curb}</div>
-     ${row("SPS", t.sps.toFixed(1), "var(--accent)")}
-     ${row("local demand", "+" + p.local.toFixed(1))}
-     ${row("reachability", "+" + p.reach.toFixed(1))}
+     <div style="font-family:var(--f-mono);font-size:10px;letter-spacing:0.09em;color:var(--ink-3);margin-bottom:13px">${t.n.id} · ${t.n.zone} · curb grade ${t.n.curb}</div>
+     ${row("Total score (SPS)", t.sps.toFixed(1), "var(--accent)")}
+     ${row("nearby demand", "+" + p.local.toFixed(1))}
+     ${row("reach", "+" + p.reach.toFixed(1))}
      ${row("event bonus", (p.event >= 0 ? "+" : "") + p.event.toFixed(1))}
-     ${row("deadhead", p.dh.toFixed(1))}
-     ${row("curb penalty", p.curb.toFixed(1))}
+     ${row("distance from the action", p.dh.toFixed(1))}
+     ${row("curb quality", p.curb.toFixed(1))}
      ${ev.note ? `<p style="font-size:13px;color:var(--ink-2);line-height:1.5;margin:13px 0 0"><b style="color:var(--ink)">${ev.label}:</b> ${ev.note}</p>` : ""}`;
 }
 
@@ -3088,13 +3490,13 @@ function drawLive(block, demands, targets) {
   const occ = FLEET.filter(v => v.status === "occupied").length;
 
   document.getElementById("live-stats").innerHTML = `
-    <div class="stat"><div class="stat-v">${zonesOk}<small>/ ${ZONES.length}</small></div><div class="stat-l">Zones at target</div><div class="stat-d">Recomputed every tick from live demand plus active reports.</div></div>
-    <div class="stat"><div class="stat-v">${avail}<small> free</small></div><div class="stat-l">Fleet state</div><div class="stat-d">${enroute} repositioning · ${occ} on trip · ${FLEET.length} total.</div></div>
-    <div class="stat"><div class="stat-v">${dispatchSeq}</div><div class="stat-l">Directives issued</div><div class="stat-d">Reposition orders sent so far this session.</div></div>
-    <div class="stat"><div class="stat-v">${redundantPrevented}</div><div class="stat-l">Redundant dispatches prevented</div><div class="stat-d">Times a second car was <em>not</em> sent because one was already en route.</div></div>`;
+    <div class="stat"><div class="stat-v">${zonesOk}<small>/ ${ZONES.length}</small></div><div class="stat-l">Neighborhoods covered</div><div class="stat-d">Have as many cars as they need right now. Rechecked every 1.5 seconds.</div></div>
+    <div class="stat"><div class="stat-v">${avail}<small> free</small></div><div class="stat-l">Free cars</div><div class="stat-d">${enroute} moving to a new area · ${occ} carrying a rider · ${FLEET.length} total.</div></div>
+    <div class="stat"><div class="stat-v">${dispatchSeq}</div><div class="stat-l">Cars moved</div><div class="stat-d">Times the coordinator sent a spare car to a new area since you opened the page.</div></div>
+    <div class="stat"><div class="stat-v">${redundantPrevented}</div><div class="stat-l">Duplicate trips avoided</div><div class="stat-d">Times a second car was <em>not</em> sent because one was already on the way.</div></div>`;
 
   document.getElementById("live-clock").textContent =
-    new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " local · resolved to " + TIME_BLOCKS.find(t => t.id === block).label;
+    new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) + " your time · using the " + TIME_BLOCKS.find(t => t.id === block).label + " demand pattern";
 
   drawLiveMap(targets);
 
@@ -3103,8 +3505,8 @@ function drawLive(block, demands, targets) {
     const fz = ZONES.find(z => z.id === d.from), tz = ZONES.find(z => z.id === d.to);
     return `<div class="tick-row"><div class="tick-time">${fmtAgo(d.ts)}</div>
       <div><b>${d.veh}</b> <span class="arrow">${fz ? fz.name : d.from} → ${tz ? tz.name : d.to}</span>
-      <span class="tick-sub">eta ${d.eta.toFixed(1)} min · closing a coverage gap</span></div></div>`;
-  }).join("") : `<div class="tick-empty">No repositioning needed right now. Every zone is at or above target.</div>`;
+      <span class="tick-sub">arrives in ${d.eta.toFixed(1)} min · filling a gap</span></div></div>`;
+  }).join("") : `<div class="tick-empty">No moves needed right now. Every neighborhood has enough cars.</div>`;
 
   const rows = ZONES.map(z => {
     const committed = FLEET.filter(v => (v.status === "available" && v.zone === z.id) || (v.status === "enroute" && v.targetZone === z.id)).length;
@@ -3115,7 +3517,7 @@ function drawLive(block, demands, targets) {
   }).sort((a, b) => a.delta - b.delta || b.demand - a.demand);
 
   document.getElementById("coverage-table").innerHTML =
-    `<thead><tr><th>Zone</th><th class="num">Demand</th><th class="num">Target</th><th class="num">Committed</th><th class="num">Delta</th><th>Status</th></tr></thead>
+    `<thead><tr><th>Neighborhood</th><th class="num">Demand (0–100)</th><th class="num">Cars needed</th><th class="num">Available + on the way</th><th class="num">Gap</th><th>Status</th></tr></thead>
      <tbody>${rows.map(r => `<tr>
         <td class="nm">${r.z.name}</td>
         <td class="num">${Math.round(r.demand)}</td>
