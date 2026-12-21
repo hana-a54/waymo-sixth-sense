@@ -1322,7 +1322,7 @@ details.deep > summary::after {
       <p class="hero-sub">Teaching a self-driving ride-hail fleet in Austin to spot traffic early, choose better streets, and wait in smarter places.</p>
       <div class="hero-intro">
         <p>I started this project because I wanted to explore how an autonomous vehicle fleet could make better routing decisions by balancing travel time against what it actually costs to operate the car. I wanted to build something practical that goes beyond displaying data: a scoring system that evaluates Austin's streets and waiting spots, and then uses those scores to pick the more efficient option.</p>
-        <p>Everything on this page is computed live in your browser. The method comes first, then the results, and the part I'd start with is the fleet simulation.</p>
+        <p>The interactive models and fleet simulation run directly in your browser. The methodology, assumptions, and supporting research are documented throughout the site. The method comes first, then the results, and the part I'd start with is the fleet simulation.</p>
       </div>
       <p class="hero-by">By <b>Hana Aly</b> · Independent concept, not affiliated with Waymo, Uber or the City of Austin</p>
       <div class="hero-cta">
@@ -1390,9 +1390,9 @@ details.deep > summary::after {
 
   <div class="stats">
     <div class="stat">
-      <div class="stat-v">90–180<small>s</small></div>
+      <div class="stat-v">~100–400<small>s</small></div>
       <div class="stat-l">Estimated detection advantage</div>
-      <div class="stat-d">How much sooner the car's own cameras can spot a growing backup than a crowd-sourced traffic map. <span class="modeled" style="margin-left:0">Modeled</span></div>
+      <div class="stat-d">How much sooner the car's own cameras could spot a growing backup than a crowd-sourced traffic map. A modeled estimate from the chart below, not a measured result. <span class="modeled" style="margin-left:0">Modeled</span></div>
     </div>
     <div class="stat">
       <div class="stat-v">30–35<small>mph</small></div>
@@ -1450,6 +1450,7 @@ details.deep > summary::after {
         <div id="chart-lead"></div>
         <p class="takeaway"><b>What to notice:</b> the car's own cameras (green) catch a growing backup in under a minute. A crowd-sourced traffic map (orange) can take 2.5 to 7 minutes. That gap is the opportunity this whole project is built on.</p>
         <p class="fn">These ranges are my estimates based on how traffic maps and traffic signals typically work, not measurements from real vehicles.</p>
+        <p class="fn"><b>Where the ~100–400 s figure comes from:</b> the cameras take 15 to 50 seconds and the crowd-sourced map takes 150 to 420 seconds. In the least favorable case (slowest camera, fastest map), the head start is 150 − 50 = 100 seconds. In the most favorable case (fastest camera, slowest map), it's 420 − 15 = 405 seconds.</p>
       </div>
     </div>
   </div>
