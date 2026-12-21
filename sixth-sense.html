@@ -1376,7 +1376,7 @@ details.deep > summary::after {
 
   <div class="prose" style="margin-bottom:30px">
     <p>A self-driving car can see that same line of cars with its own cameras. But it picks its route using a traffic map, and the map doesn't know about the backup yet.</p>
-    <p><strong>Sixth Sense is my design for closing that gap.</strong> It uses what the car already sees to make better choices about three things: which street to take, where to wait between rides, and how to save battery.</p>
+    <p><strong>Sixth Sense is my design for closing that gap.</strong> It uses information from the car's cameras and sensors to make better routing and fleet-positioning recommendations: which street to take, where to wait between rides, and how to save battery.</p>
   </div>
 
   <div class="key" aria-label="How to read the labels on this site">
@@ -1763,7 +1763,8 @@ total(v)      = propulsion(v) + overhead(v)</pre>
                      <span class="c">summed over all 7 activity types</span>
 
 demand(zone, time) = 100 × raw(zone, time) ÷ highest raw value on the grid</pre>
-        <p>In math terms, the first line is a dot product: two lists of numbers multiplied pair by pair and added up. The second line rescales everything so the busiest cell is exactly 100.</p>
+        <p><b>In plain terms:</b> the model combines how active each area is with how likely those activities are to generate ride requests at that time of day. It then calculates a relative demand score from 0 to 100.</p>
+        <p>For example, the UT / West Campus area has the highest possible "campus" rating (10 out of 10), and campus activity counts most on weekdays (0.80 in the morning rush and 0.90 at midday), so the area scores high during the school day. The second line rescales every score so the busiest neighborhood at the busiest time is exactly 100. (In math terms, the first line is a dot product: two lists of numbers multiplied pair by pair and added up.)</p>
         <p><b>The six times of day:</b> AM peak (weekdays 6:30–9:30), Midday (weekdays 9:30–3:00), PM peak (weekdays 3:00–6:30), Evening (daily 6:30–10 pm), Late (daily 10 pm–2:30 am), and Weekend (Sat–Sun 10 am–6 pm).</p>
       </div>
     </details>
@@ -1799,6 +1800,10 @@ demand(zone, time) = 100 × raw(zone, time) ÷ highest raw value on the grid</pr
     <summary>Terms used in the rule cards</summary>
     <div class="deep-body">
       <dl class="glossary">
+        <div><dt>Link</dt><dd>A single stretch of street between two intersections. Route planners think of the city as a network of these links.</dd></div>
+        <div><dt>Receiving link</dt><dd>The stretch of street the car is about to turn onto. If its line is growing, the turn is about to get slow.</dd></div>
+        <div><dt>Approach</dt><dd>The stretch of street leading up to an intersection from one direction. A four-way intersection has four approaches.</dd></div>
+        <div><dt>Discharging queue</dt><dd>The line of cars pulling away from a light after it turns green. A car stopped in that line with its door open holds up everyone behind it.</dd></div>
         <div><dt>Signal cycle</dt><dd>One full round of red and green at a traffic light, usually 1 to 2 minutes.</dd></div>
         <div><dt>Queue</dt><dd>The line of cars waiting at a light or turn.</dd></div>
         <div><dt>Storage ratio</dt><dd>How full the street is between two intersections. 0.74 means the line fills 74% of the space.</dd></div>
@@ -1893,6 +1898,7 @@ demand(zone, time) = 100 × raw(zone, time) ÷ highest raw value on the grid</pr
   SEI &lt; 45   <span class="s">AVOID</span></pre>
         </div>
         <div>
+          <p><b>The names in the formula</b> are the six factors from the cards above: <code>volatility</code> = unpredictable traffic, <code>signalDelay</code> = traffic lights, <code>pedConflict</code> = pedestrians, <code>curbDeficit</code> = curb space, <code>energyIndex</code> = energy use, <code>turnExposure</code> = unprotected left turns.</p>
           <p><b>How to read it:</b> multiply each factor score by its weight and add them up. Because the weights add up to 1 and each score is at most 10, that total runs from 0 to 10. Multiplying by 10 puts it on a 0 to 100 scale, and subtracting from 100 flips it so a <b>higher SEI means a better street</b>.</p>
           <p><b>Example: Aldrich St / Mueller Blvd.</b> Its factor scores are 2, 3, 3, 1, 2, 2 (unpredictable, pedestrians, lights, curb, energy, left turns).</p>
           <pre class="code">0.22×2 + 0.16×3 + 0.18×3 + 0.15×1 + 0.15×2 + 0.14×2
@@ -1947,7 +1953,8 @@ SEI = 100 − 10 × 2.19 = <span class="s">78.1  → PREFER</span></pre>
   </div>
   <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> My scores for 15 <span class="real" style="margin-left:0">Real Austin</span> waiting spots.</p>
 
-  <p class="lede">Between rides, an empty car has to wait somewhere, and where it waits decides how fast it reaches the next rider. I ranked 15 real waiting spots around Austin with a <strong>Staging Position Score (SPS)</strong>. It weighs how busy the area is, how quickly a car there can reach the rest of the city, and whether the curb actually works for a pickup.</p>
+  <p class="lede">Between rides, an empty car has to wait somewhere, and where it waits decides how fast it reaches the next rider. I ranked 15 real waiting spots around Austin by how busy the area is, how quickly a car there can reach the rest of the city, how far it would drive empty to get to riders, and whether the curb actually works for a pickup.</p>
+  <p class="howto" style="margin-bottom:44px">In the industry, waiting between rides is called <b>staging</b>, and driving with no passenger is called <b>deadheading</b>. So I call my ranking the <b>Staging Position Score (SPS)</b>: a higher score means a better place to wait.</p>
 
   <div class="block">
     <div class="sec-head">
@@ -2149,7 +2156,8 @@ SEI = 100 − 10 × 2.19 = <span class="s">78.1  → PREFER</span></pre>
   </div>
   <p class="datanote"><span class="modeled" style="margin-left:0">Modeled</span> A design proposal: how I'd connect Sixth Sense to real fleet data.</p>
 
-  <p class="lede">In a real fleet, Sixth Sense would be one piece of software sitting between what the cars see and the systems that plan routes and assign rides. It would read what the cars' sensors detect, apply the 16 rules, and send out suggestions. This tab explains how that would work in plain terms first. The engineering details are in the expandable sections.</p>
+  <p class="lede">Sixth Sense is designed to work alongside an existing autonomous driving system. It analyzes information from vehicles, identifies potential routing improvements, and sends recommendations to the route planner and fleet coordinator. It does not control how the vehicle drives.</p>
+  <p class="howto">This tab covers where it would fit, how I'd measure whether it works, and what real data would replace my estimates. The engineering details are in the expandable sections.</p>
 
   <div class="block">
     <div class="sec-head">
@@ -2159,12 +2167,12 @@ SEI = 100 − 10 × 2.19 = <span class="s">78.1  → PREFER</span></pre>
       <div class="flow-step">
         <div class="flow-k">Reads from</div>
         <div class="flow-t">The car's sensors</div>
-        <div class="flow-d">Uses what the car already detects. Read-only: no new sensors, and nothing added to the safety-critical system.</div>
+        <div class="flow-d">What the car's cameras and sensors already detect. Sixth Sense only reads this. It adds no new sensors and doesn't touch the software that keeps the car safe.</div>
       </div>
       <div class="flow-step hi">
         <div class="flow-k">This project</div>
         <div class="flow-t">Sixth Sense rules</div>
-        <div class="flow-d">Checks the 16 rules twice a second and sends out suggestions that expire after a set time.</div>
+        <div class="flow-d">Checks the 16 rules twice a second. Each suggestion it sends expires on its own after a few minutes, so stale advice can't linger.</div>
       </div>
       <div class="flow-step">
         <div class="flow-k">Sends to</div>
